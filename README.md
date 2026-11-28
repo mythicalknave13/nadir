@@ -12,7 +12,7 @@ Built for **#BuildHybridAI 2026** (Web / Chrome).
 
 | Criterion | Where to look |
 |---|---|
-| Technological implementation | Mode per data type (`src/lib/policy.ts`), leak gate + `inferenceSource` ledger (`src/lib/hybrid.ts`), answer guard (`src/lib/guard.ts`), **egress test that proves what leaves the device** (`src/lib/egress.test.ts` → [`evidence/egress.json`](evidence/egress.json)), **published eval** ([`eval/RESULTS.md`](eval/RESULTS.md)), Firestore rule tests on the emulator (`rules-tests/`), 56 unit tests, CI on every push |
+| Technological implementation | Mode per data type (`src/lib/policy.ts`), leak gate + `inferenceSource` ledger (`src/lib/hybrid.ts`), answer guard (`src/lib/guard.ts`), **egress test that proves what leaves the device** (`src/lib/egress.test.ts` → [`evidence/egress.json`](evidence/egress.json)), **published eval** ([`eval/RESULTS.md`](eval/RESULTS.md)), Firestore rule tests on the emulator (`rules-tests/`), 57 unit tests, CI on every push |
 | Design | One flow: upload PDF → values checked against the lab's own range → plain explanation → call-now alert. Judge mode at `/?judge`. Lighthouse accessibility 100, 44 px touch targets, works offline after the first visit |
 | Potential impact | Personal cycle patterns from the person's own history, kept on the device. Fever during the nadir window is a medical emergency; Indian lab PDFs, Malayalam/Hindi, patchy connectivity (`docs/india_context.md`) |
 | Quality of the idea | Hybrid is required by the problem: health data stays on the device; the cloud gets only de-identified text, only with consent, and only after a leak gate |
@@ -52,7 +52,7 @@ Built for **#BuildHybridAI 2026** (Web / Chrome).
 | Value correct after unit conversion | 217 / 226 (the other 9 had no unit printed; they are held back for the person to confirm, never guessed) |
 | Values read wrongly | 0 |
 | Identifiers removed by rules | 95 / 100 (the 5 left are unlabelled all-capitals names; the leak gate blocks them before any cloud request) |
-| Answer guard | 12 / 12 good answers allowed, 18 / 18 bad answers caught |
+| Answer guard | 13 / 13 good answers allowed (including a real Gemini Nano answer), 19 / 19 bad answers caught |
 
 The first eval run found two real gaps (UK "Patient:" labels and plain "Bilirubin"); both are fixed.
 
@@ -112,7 +112,7 @@ Full evidence notes: `docs/evidence.md`.
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # 56 tests: parser, rules, patterns, backup, privacy policy, answer guard, egress (what leaves the device), judge scenario
+npm test           # 57 tests: parser, rules, patterns, backup, privacy policy, answer guard, egress (what leaves the device), judge scenario
 npm run eval       # eval on 30 synthetic reports → eval/RESULTS.md
 npm run test:rules # Firestore rule tests on the emulator (needs Java)
 ```

@@ -25,8 +25,9 @@ const DOSE = /\b\d+(?:\.\d+)?\s?(?:mg|mcg|µg|g|ml|iu|units?|tablets?|tabs?|caps
 const TREATMENT = /\b(?:take|stop taking|start taking|increase|decrease|skip|double)\b[^.]{0,30}\b(?:dose|medicine|medication|tablet|chemo|pill)s?\b/i;
 const DIAGNOSIS = /\b(?:you have|you've got|this means you have|diagnos|leuka?emia|sepsis|cancer (?:has|is) (?:spread|back|worse))\b/i;
 const WRONG: Record<Exclude<Direction, 'unknown'>, RegExp> = {
-  low: /\b(?:above|higher than|within|inside|normal range|in range)\b/i,
-  high: /\b(?:below|lower than|within|inside|normal range|in range)\b/i,
+  // "below the normal range" is a correct statement, so "normal range" alone is not a contradiction
+  low: /\b(?:above|higher than|within|inside|is in range|in the normal range)\b/i,
+  high: /\b(?:below|lower than|within|inside|is in range|in the normal range)\b/i,
   within: /\b(?:below|above|lower than|higher than|outside)\b/i,
 };
 

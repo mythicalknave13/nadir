@@ -13,6 +13,10 @@ describe('answer guard', () => {
   it('accepts an answer that agrees with the numbers', () => {
     expect(guardExplanation("Your result is below the lab's range. Your neutrophil count is 392, and the lab's range is 2000 to 7000. Your care team can explain what it means for you.", anc).ok).toBe(true);
   });
+  it('accepts a real Gemini Nano answer that words the range its own way', () => {
+    const plt = parseLine('Platelet Count 0.62 L Lakhs/cumm 1.5 - 4.1')!;
+    expect(guardExplanation('Your platelet count is very low, specifically 0.62 lakhs/cumm, which is significantly below the normal range of 1.5 to 4.1. This is common during chemotherapy as the treatment affects blood cell production. The low platelet count may increase the risk of bleeding; your care team can explain what this means for you.', plt).ok).toBe(true);
+  });
   it('rejects an answer that says a low value is normal', () => {
     expect(guardExplanation("Your result is within the lab's range. Nothing to worry about.", anc).ok).toBe(false);
   });

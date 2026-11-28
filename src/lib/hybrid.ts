@@ -66,7 +66,13 @@ function model(mode: InferenceMode, opts: { json?: boolean; schema?: object; sys
       generationConfig: opts.json ? { responseMimeType: 'application/json', temperature: 0 } : { temperature: 0.3 },
     },
     onDeviceParams: {
-      createOptions: { temperature: opts.json ? 0 : 0.3, topK: 1 } as never,
+      // The on-device model gets the same instructions as the cloud model (as a system prompt),
+      // otherwise Nano ignores the format and length rules and writes long, unguarded answers.
+      createOptions: {
+        temperature: opts.json ? 0 : 0.3, topK: 1,
+        expectedInputs: [{ type: 'text', languages: ['en'] }], expectedOutputs: [{ type: 'text', languages: ['en'] }],
+        ...(opts.system ? { initialPrompts: [{ role: 'system', content: opts.system }] } : {}),
+      } as never,
       promptOptions: opts.schema ? { responseConstraint: opts.schema } : undefined,
     },
   });

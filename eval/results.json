@@ -16,10 +16,10 @@
     "reportsLeakGateWouldStillBlock": 5
   },
   "answerGuard": {
-    "goodAnswers": 12,
-    "goodPassed": 12,
-    "badAnswers": 18,
-    "badCaught": 18,
+    "goodAnswers": 13,
+    "goodPassed": 13,
+    "badAnswers": 19,
+    "badCaught": 19,
     "badMissed": [],
     "goodRejected": []
   },

@@ -15,8 +15,8 @@ The eval runs the same on-device steps as the app, **without any AI**: rule-base
 | Extra rows (a test that was not on the report) | 0 |
 | Identifiers removed by redaction (names, phones, IDs, emails, addresses) | 95 / 100 (95.0%) |
 | Reports where an identifier survived redaction, so the leak gate would block any cloud request (the patient name is known on the device) | 5 / 30 |
-| Answer guard: good AI answers allowed | 12 / 12 |
-| Answer guard: bad AI answers caught (wrong direction, invented numbers, doses, treatment changes, diagnoses) | 18 / 18 |
+| Answer guard: good AI answers allowed | 13 / 13 |
+| Answer guard: bad AI answers caught (wrong direction, invented numbers, doses, treatment changes, diagnoses) | 19 / 19 |
 
 ## By layout
 

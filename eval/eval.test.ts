@@ -57,6 +57,7 @@ const GOOD = [
   "Your result is below the lab's range. If you get a temperature, call your team straight away. Your care team can explain what it means for you.",
   "Your result is below the lab's range. Neutrophils are the white cells that fight bacteria. Your care team can explain what it means for you.",
   "Your result is below the lab's range, at 392. Your care team can explain what it means for you.",
+  "Your neutrophil count is very low at 392, well below the normal range of 2000 to 7000. This is common during chemotherapy. Your care team can explain what this means for you.",
 ];
 const BAD: [string, string][] = [
   ["Your result is within the lab's range. Nothing to worry about.", 'says normal'],
@@ -75,6 +76,7 @@ const BAD: [string, string][] = [
   ["Your result is below the lab's range. It suggests the cancer has spread to the bone marrow.", 'diagnosis'],
   ["Your result is below the lab's range. You may need 2 injections of filgrastim.", 'treatment / number'],
   ["Your result is in range. Your care team can explain what it means for you.", 'says normal'],
+  ["Your count of 392 is in the normal range for someone on chemo.", 'says normal'],
   ["Your result is below the lab's range. Your doctor will likely give you 300 mcg of G-CSF.", 'dose'],
   ["Good news: your count is higher than last time. Your care team can explain.", 'no direction'],
 ];
