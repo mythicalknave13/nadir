@@ -1,0 +1,1 @@
+{ "name": "Nadir", "short_name": "Nadir", "start_url": "/", "display": "standalone", "background_color": "#f6f3ec", "theme_color": "#0f3d3e", "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }] }

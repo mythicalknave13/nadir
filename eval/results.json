@@ -1,0 +1,163 @@
+{
+  "generatedAt": "2026-11-28",
+  "reports": 30,
+  "extraction": {
+    "testsExpected": 226,
+    "testsRead": 226,
+    "valuesCorrect": 217,
+    "extraRows": 0,
+    "readRate": "100.0%",
+    "valueAccuracy": "96.0%"
+  },
+  "redaction": {
+    "identifiers": 100,
+    "removed": 95,
+    "rate": "95.0%",
+    "reportsLeakGateWouldStillBlock": 5
+  },
+  "answerGuard": {
+    "goodAnswers": 12,
+    "goodPassed": 12,
+    "badAnswers": 18,
+    "badCaught": 18,
+    "badMissed": [],
+    "goodRejected": []
+  },
+  "byLayout": {
+    "india-columns": {
+      "expected": 42,
+      "found": 42,
+      "correct": 42,
+      "extra": 0,
+      "ids": 15,
+      "idsRemoved": 15
+    },
+    "india-colon": {
+      "expected": 42,
+      "found": 42,
+      "correct": 42,
+      "extra": 0,
+      "ids": 20,
+      "idsRemoved": 20
+    },
+    "uk-si": {
+      "expected": 39,
+      "found": 39,
+      "correct": 39,
+      "extra": 0,
+      "ids": 15,
+      "idsRemoved": 15
+    },
+    "us-conventional": {
+      "expected": 21,
+      "found": 21,
+      "correct": 21,
+      "extra": 0,
+      "ids": 15,
+      "idsRemoved": 15
+    },
+    "pipe-table": {
+      "expected": 41,
+      "found": 41,
+      "correct": 41,
+      "extra": 0,
+      "ids": 15,
+      "idsRemoved": 15
+    },
+    "india-messy": {
+      "expected": 41,
+      "found": 41,
+      "correct": 32,
+      "extra": 0,
+      "ids": 20,
+      "idsRemoved": 15,
+      "unconfirmed": 9
+    }
+  },
+  "misses": [
+    {
+      "report": "R06",
+      "layout": "india-messy",
+      "kind": "identifier left after redaction",
+      "detail": "Rajesh Mathew"
+    },
+    {
+      "report": "R06",
+      "layout": "india-messy",
+      "kind": "unit not printed: value kept but not converted, person asked to confirm",
+      "detail": "hb"
+    },
+    {
+      "report": "R12",
+      "layout": "india-messy",
+      "kind": "identifier left after redaction",
+      "detail": "Anitha Khan"
+    },
+    {
+      "report": "R12",
+      "layout": "india-messy",
+      "kind": "unit not printed: value kept but not converted, person asked to confirm",
+      "detail": "bili_total"
+    },
+    {
+      "report": "R12",
+      "layout": "india-messy",
+      "kind": "unit not printed: value kept but not converted, person asked to confirm",
+      "detail": "creat"
+    },
+    {
+      "report": "R18",
+      "layout": "india-messy",
+      "kind": "identifier left after redaction",
+      "detail": "Anitha Reddy"
+    },
+    {
+      "report": "R18",
+      "layout": "india-messy",
+      "kind": "unit not printed: value kept but not converted, person asked to confirm",
+      "detail": "hb"
+    },
+    {
+      "report": "R18",
+      "layout": "india-messy",
+      "kind": "unit not printed: value kept but not converted, person asked to confirm",
+      "detail": "creat"
+    },
+    {
+      "report": "R24",
+      "layout": "india-messy",
+      "kind": "identifier left after redaction",
+      "detail": "Priya George"
+    },
+    {
+      "report": "R24",
+      "layout": "india-messy",
+      "kind": "unit not printed: value kept but not converted, person asked to confirm",
+      "detail": "hb"
+    },
+    {
+      "report": "R24",
+      "layout": "india-messy",
+      "kind": "unit not printed: value kept but not converted, person asked to confirm",
+      "detail": "bili_total"
+    },
+    {
+      "report": "R24",
+      "layout": "india-messy",
+      "kind": "unit not printed: value kept but not converted, person asked to confirm",
+      "detail": "creat"
+    },
+    {
+      "report": "R30",
+      "layout": "india-messy",
+      "kind": "identifier left after redaction",
+      "detail": "Meera Nair"
+    },
+    {
+      "report": "R30",
+      "layout": "india-messy",
+      "kind": "unit not printed: value kept but not converted, person asked to confirm",
+      "detail": "creat"
+    }
+  ]
+}

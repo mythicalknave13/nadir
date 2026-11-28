@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Care-circle alerts: only signed-in (anonymous is fine) users who know the unguessable circle code.
+    // Documents hold only {level, title, at, decidedBy}. No health values are ever stored,
+    // and an alert is accepted only if it was decided by the fixed clinical rules, never by AI.
+    match /circles/{code}/alerts/{alertId} {
+      allow read: if request.auth != null && code.size() == 11;
+      allow create: if request.auth != null && code.size() == 11
+        && request.resource.data.keys().hasOnly(['level', 'title', 'at', 'decidedBy'])
+        && request.resource.data.decidedBy == 'rules'
+        && request.resource.data.level in ['call_now', 'today', 'next_visit', 'info']
+        && request.resource.data.title is string && request.resource.data.title.size() <= 120
+        && request.resource.data.at == request.time;
+      allow update, delete: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
