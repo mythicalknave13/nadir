@@ -33,11 +33,9 @@ export function Privacy({ nano, onWiped }: { nano: NanoStatus; onWiped: () => vo
             <tr><td>Care-circle alerts</td><td>Only the alert level and a short title reach your family member.</td></tr>
           </tbody>
         </table>
-        <div className="stack" style={{ marginTop: 14 }}>
-          <label className="row" style={{ alignItems: 'flex-start', flexWrap: 'nowrap' }}><input type="checkbox" checked={prefs.cloudConsent} disabled={prefs.neverCloud || isForcedOnDevice()} onChange={e => setPrefs({ cloudConsent: e.target.checked })} />
-            <span>Allow cloud AI for my results when this device can't run AI (personal details removed first)</span></label>
-          <label className="row" style={{ alignItems: 'flex-start', flexWrap: 'nowrap' }}><input type="checkbox" checked={prefs.neverCloud} onChange={e => setPrefs({ neverCloud: e.target.checked })} />
-            <span>Never use cloud AI for anything</span></label>
+        <div className="group" style={{ marginTop: 14 }}>
+          <label className="toggle-row"><span>Allow cloud AI for my results<small>Only when this device can't run AI. Personal details removed first.</small></span><input type="checkbox" role="switch" className="switch" checked={prefs.cloudConsent} disabled={prefs.neverCloud || isForcedOnDevice()} onChange={e => setPrefs({ cloudConsent: e.target.checked })} /></label>
+          <label className="toggle-row"><span>Never use cloud AI<small>Everything stays on this device, always.</small></span><input type="checkbox" role="switch" className="switch" checked={prefs.neverCloud} onChange={e => setPrefs({ neverCloud: e.target.checked })} /></label>
           {isForcedOnDevice() && <p className="notice">Cloud AI is switched off for everyone right now.</p>}
         </div>
       </div>

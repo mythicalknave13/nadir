@@ -60,11 +60,10 @@ export function Today({ plan, ci, reports, checkins, settings, onChange, goRepor
           {ci.cycle === 0 ? <><h2>Treatment starts {fmtDate(ci.nextChemo!)}</h2><p className="muted">In {ci.daysToNextChemo} days</p></>
             : ci.cycle > plan.cycles ? <><h2>Treatment course complete</h2><p className="muted">Keep reporting symptoms to your team for the next few weeks.</p></>
             : <>
-              <p className="muted" style={{ margin: 0 }}>Cycle {ci.cycle} of {plan.cycles}</p>
-              <h2>Day {ci.day}{ci.inNadir ? ' · low-immunity window' : ''}</h2>
-              <p className="muted">{ci.nextChemo ? `Next chemo ${fmtDate(ci.nextChemo)} (in ${ci.daysToNextChemo} days)` : 'Last cycle'}</p>
+              <div className="spread muted hero-meta"><span>Cycle {ci.cycle} of {plan.cycles}</span><span>{ci.nextChemo ? `Next chemo in ${ci.daysToNextChemo} days` : 'Last cycle'}</span></div>
+              <h2 className="hero-day">Day {ci.day}{ci.inNadir && <span>Low-immunity window</span>}</h2>
               <div className="timeline" style={{ gridTemplateColumns: `repeat(${plan.cycleLengthDays}, 1fr)` }} role="img" aria-label={`Cycle timeline: day ${ci.day} of ${plan.cycleLengthDays}${ci.inNadir ? ', in the low-count window' : ''}`}>
-                {Array.from({ length: plan.cycleLengthDays }, (_, i) => <div key={i} className={`${i + 1 >= plan.nadirStartDay && i + 1 <= plan.nadirEndDay ? 'nadir' : ''} ${i + 1 === ci.day ? 'today' : ''}`} />)}
+                {Array.from({ length: plan.cycleLengthDays }, (_, i) => <div key={i} className={`${i + 1 >= plan.nadirStartDay && i + 1 <= plan.nadirEndDay ? 'nadir' : i + 1 < ci.day ? 'past' : ''} ${i + 1 === ci.day ? 'today' : ''}`} />)}
               </div>
             </>}
         </div>
@@ -75,7 +74,7 @@ export function Today({ plan, ci, reports, checkins, settings, onChange, goRepor
         <LaterList items={warnings.filter(w => w.level === 'next_visit' || w.level === 'info')} />
       </div>}
       {topPattern && <button className="card" onClick={goReports} style={{ textAlign: 'left', width: '100%', borderLeft: '4px solid var(--tide-2)', cursor: 'pointer' }}>
-        <span className="muted" style={{ fontSize: '0.78rem' }}>YOUR PATTERN · worked out on this device</span>
+        <span className="eyebrow">Your pattern · worked out on this device</span>
         <div style={{ fontWeight: 600, marginTop: 4 }}>{topPattern.title}</div>
         <span className="muted" style={{ fontSize: '0.85rem' }}>See all patterns in Reports →</span>
       </button>}
@@ -97,7 +96,7 @@ export function Today({ plan, ci, reports, checkins, settings, onChange, goRepor
 
       {gaps.map(g => (
         <div className="card" key={g.panel}>
-          <div className="level muted" style={{ fontWeight: 700, fontSize: '0.75rem', textTransform: 'uppercase' }}>Recommended test</div>
+          <div className="eyebrow">Recommended test</div>
           <h3 style={{ margin: '4px 0' }}>{PANEL_LABEL[g.panel]}</h3>
           <p>{g.detail}</p>
           <div className="source">Source: FDA prescribing information (DailyMed) for {g.drugs.join(', ')}</div>
