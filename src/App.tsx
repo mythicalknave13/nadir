@@ -15,17 +15,19 @@ import { Privacy } from './views/Privacy';
 import { CaregiverView } from './views/CaregiverView';
 import { AiBadge } from './views/common';
 import { Welcome } from './views/Welcome';
+import { Patterns } from './views/Patterns';
 
 const TAB_ICON: Record<string, string> = {
   today: 'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8',
   reports: 'M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5 M10 16h5',
+  patterns: 'M3 7 C 8 7, 9 18, 12 18 S 16 7, 21 7',
   plan: 'M4 5h16v15H4z M4 10h16 M9 3v4 M15 3v4',
   privacy: 'M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z',
 };
-const TAB_TITLE: Record<string, string> = { today: 'Today', reports: 'Reports', plan: 'Plan', privacy: 'Privacy' };
+const TAB_TITLE: Record<string, string> = { today: 'Today', reports: 'Reports', patterns: 'Patterns', plan: 'Plan', privacy: 'Privacy' };
 const seenWelcome = () => { try { return localStorage.getItem('nadir-welcomed') === '1'; } catch { return true; } };
 
-type Tab = 'today' | 'reports' | 'plan' | 'privacy';
+type Tab = 'today' | 'reports' | 'patterns' | 'plan' | 'privacy';
 
 export default function App() {
   const [ready, setReady] = useState(false);
@@ -80,13 +82,14 @@ export default function App() {
       <Header nano={nano} title={TAB_TITLE[tab]} />
       <main>
       {JUDGE && tab === 'today' && <JudgeBanner onReset={async () => { await seedJudge(true); location.reload(); }} />}
-      {tab === 'today' && <Today plan={plan} ci={ci} reports={reports} checkins={checkins} settings={settings} onChange={reload} goReports={() => setTab('reports')} />}
+      {tab === 'today' && <Today plan={plan} ci={ci} reports={reports} checkins={checkins} settings={settings} onChange={reload} goReports={() => setTab('reports')} goPatterns={() => { setTab('patterns'); window.scrollTo(0, 0); }} />}
       {tab === 'reports' && <Reports plan={plan} ci={ci} reports={reports} checkins={checkins} settings={settings} onChange={reload} />}
+      {tab === 'patterns' && <Patterns plan={plan} reports={reports} checkins={checkins} goReports={() => setTab('reports')} />}
       {tab === 'plan' && <PlanView plan={plan} settings={settings} onSettings={updateSettings} onChange={reload} />}
       {tab === 'privacy' && <Privacy nano={nano} onWiped={reload} />}
       </main>
       <nav aria-label="Main sections" className="nav"><div className="nav-inner">
-        {(['today', 'reports', 'plan', 'privacy'] as const).map(id => (
+        {(['today', 'reports', 'patterns', 'plan', 'privacy'] as const).map(id => (
           <button key={id} className={tab === id ? 'active' : ''} aria-current={tab === id ? 'page' : undefined} onClick={() => { setTab(id); window.scrollTo(0, 0); }}><svg aria-hidden width="26" height="26" viewBox="0 0 24 24"><path d={TAB_ICON[id]} /></svg>{TAB_TITLE[id]}</button>
         ))}
       </div></nav>

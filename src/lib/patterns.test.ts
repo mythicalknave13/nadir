@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { addDays, TEMPLATES, toISO, type TreatmentPlan } from './calendar';
 import { parseReport } from './parser';
-import { findPatterns, seriesByCycle } from './patterns';
+import { findPatterns, howItsGoing, seriesByCycle } from './patterns';
 import type { CheckIn, StoredReport } from './store';
 
 const start = new Date(2026, 9, 27);
@@ -38,5 +38,59 @@ describe('cycle patterns (no AI)', () => {
   });
   it('says nothing from a single cycle', () => {
     expect(findPatterns(plan, reports.slice(0, 3), checkins.slice(0, 1))).toHaveLength(1); // recovery only
+  });
+
+  it('picks the picture from the data: days for timing, bars for size', () => {
+    expect(ps.find(p => p.kind === 'low')?.viz?.type).toBe('days');
+    expect(ps.find(p => p.kind === 'change')?.viz?.type).toBe('change');
+    const sym = ps.find(p => p.id === 'sym_mouthSoresCantEat')!;
+    expect(sym.viz?.type === 'days' && sym.viz.rows.map(r => r.marks)).toEqual([[7], [7]]);
+  });
+  it('puts a deeper dip first and marks it as something to tell the team', () => {
+    expect(ps[0].kind).toBe('change'); expect(ps[0].tone).toBe('tell');
+  });
+  it('calls a similar cycle steady, not alarming', () => {
+    const calm = [...reports.slice(0, 4), rep(2, 11, 760, ' L')];
+    const c = findPatterns(plan, calm, []).find(p => p.kind === 'change')!;
+    expect(c.tone).toBe('steady'); expect(c.title).toContain('similar');
+  });
+  it('adds a "now" row when the current cycle has no data yet', () => {
+    const low = findPatterns(plan, reports, [], new Date(day(3, 5))).find(p => p.kind === 'low')!;
+    expect(low.viz?.type === 'days' && low.viz.rows.at(-1)).toMatchObject({ label: 'Cycle 3 (now)', now: 5 });
+  });
+});
+
+describe('how it is going (rules, no AI)', () => {
+  const at = (c: number, d: number) => new Date(`${day(c, d)}T12:00:00`);
+  it('a recent fever outranks every pattern', () => {
+    const o = howItsGoing(plan, reports, [...checkins.slice(0, 3), { date: day(2, 12), at: at(2, 12).toISOString(), tempC: 38.4 }], at(2, 12));
+    expect(o.headline).toBe('Check Today first'); expect(o.points[0].tone).toBe('tell');
+  });
+  it('counts down to the personal low days', () => {
+    const o = howItsGoing(plan, reports, [], at(3, 7));
+    expect(o.points.find(p => p.text.startsWith("You're on day 7"))?.text).toMatch(/lowest around days 10 to 11, which is 3 days away/);
+  });
+  it('says when today is inside the low days', () => {
+    expect(howItsGoing(plan, reports, [], at(3, 10)).headline).toBe("You're in your usual low-count days");
+  });
+  it('mentions recovery once past the low days', () => {
+    expect(howItsGoing(plan, reports, [], at(3, 15)).points.some(p => p.text.includes('Last time counts were back in range by day 18'))).toBe(true);
+  });
+  it('warns ahead of a symptom that returns', () => {
+    const o = howItsGoing(plan, reports, checkins, at(3, 5));
+    expect(o.points.some(p => p.tone === 'watch' && p.text.includes('may come up soon'))).toBe(true);
+  });
+  it('is honest when there is not enough history', () => {
+    const o = howItsGoing(plan, reports.slice(0, 2), [], at(1, 12));
+    expect(o.enoughData).toBe(false); expect(o.headline).toBe('Still learning your pattern');
+  });
+  it('never calls it "past the low days" while still inside the team window', () => {
+    const o = howItsGoing(plan, reports, [], at(3, 12));
+    expect(o.points.some(p => p.text.includes('past the usual low days'))).toBe(false);
+    expect(o.points.find(p => p.text.startsWith("You're on day 12"))?.tone).toBe('watch');
+  });
+  it('merges counts that recovered on the same day', () => {
+    const both = [...reports.map(r => ({ ...r, rows: [...r.rows, ...parseReport([`Total WBC Count   ${r.rows[0].value > 2000 ? 6500 : 1500} ${r.rows[0].value > 2000 ? '' : 'L'}   cells/cumm   4000 - 11000`]).rows] }))];
+    expect(findPatterns(plan, both, []).filter(p => p.kind === 'recovery')).toHaveLength(1);
   });
 });

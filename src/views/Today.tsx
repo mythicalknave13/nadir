@@ -7,7 +7,7 @@ import { PANEL_LABEL } from '../lib/drugs';
 import { sendCircleAlert } from '../lib/circle';
 import { WarningCard, fmtDate } from './common';
 import { SYMPTOMS } from '../lib/symptoms';
-import { findPatterns } from '../lib/patterns';
+import { howItsGoing } from '../lib/patterns';
 import { useEffect } from 'react';
 
 
@@ -23,8 +23,8 @@ export function panelsInCycle(reports: StoredReport[], plan: TreatmentPlan, ci: 
   return s;
 }
 
-export function Today({ plan, ci, reports, checkins, settings, onChange, goReports }: {
-  plan: TreatmentPlan; ci: CycleInfo | null; reports: StoredReport[]; checkins: CheckIn[]; settings: Settings; onChange: () => void; goReports: () => void;
+export function Today({ plan, ci, reports, checkins, settings, onChange, goReports, goPatterns }: {
+  plan: TreatmentPlan; ci: CycleInfo | null; reports: StoredReport[]; checkins: CheckIn[]; settings: Settings; onChange: () => void; goReports: () => void; goPatterns: () => void;
 }) {
   const todayISO = toISO(new Date());
   const todays = checkins.filter(c => c.date === todayISO);
@@ -42,7 +42,8 @@ export function Today({ plan, ci, reports, checkins, settings, onChange, goRepor
   ]), [latestCheck, latestReport, ci, recentFever]);
   const gaps = testGaps(plan.drugs, panelsInCycle(reports, plan, ci)).filter(g => acks[`gap_${g.panel}`] !== `${ci?.cycle}`);
   const labs = upcomingLabs(plan, new Date(), 14);
-  const topPattern = useMemo(() => findPatterns(plan, reports, checkins)[0], [plan, reports, checkins]);
+  const overview = useMemo(() => howItsGoing(plan, reports, checkins), [plan, reports, checkins]);
+  const overviewLine = overview.points.find(p => !p.text.startsWith('A fever was logged')) ?? overview.points[0];
 
   const submit = async () => {
     const t = temp ? Number(temp.replace(',', '.')) : undefined;
@@ -73,10 +74,10 @@ export function Today({ plan, ci, reports, checkins, settings, onChange, goRepor
         {warnings.filter(w => w.level === 'call_now' || w.level === 'today').map(w => <WarningCard key={w.id} w={w} />)}
         <LaterList items={warnings.filter(w => w.level === 'next_visit' || w.level === 'info')} />
       </div>}
-      {topPattern && <button className="card" onClick={goReports} style={{ textAlign: 'left', width: '100%', borderLeft: '4px solid var(--tide-2)', cursor: 'pointer' }}>
-        <span className="eyebrow">Your pattern · worked out on this device</span>
-        <div style={{ fontWeight: 600, marginTop: 4 }}>{topPattern.title}</div>
-        <span className="muted" style={{ fontSize: '0.85rem' }}>See all patterns in Reports →</span>
+      {overview.enoughData && overviewLine && <button className={`card overview tone-${overview.tone}`} onClick={goPatterns} style={{ textAlign: 'left', width: '100%', cursor: 'pointer' }}>
+        <span className="eyebrow">How it's going · from your own history</span>
+        <div style={{ fontWeight: 600, marginTop: 4 }}>{overviewLine.text}</div>
+        <span className="link-row">See your patterns</span>
       </button>}
       {warnings.length === 0 && latestCheck && <div className="card"><h3>Nothing worrying in today's check-in</h3><p className="muted">If anything changes, check in again. Always call your team if you feel unwell, whatever the app says.</p></div>}
 

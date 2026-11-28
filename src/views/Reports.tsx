@@ -11,7 +11,6 @@ import { setPrefs } from '../lib/policy';
 import { saveReport, deleteReport, type CheckIn, type Settings, type StoredReport } from '../lib/store';
 import { sendCircleAlert } from '../lib/circle';
 import { RoutePill, WarningCard, useRouteLog, usePrefs } from './common';
-import { Patterns } from './Patterns';
 
 const SAMPLES = [
   { file: 'sample-kochi-nadir-day10.pdf', label: 'Indian lab · day 10 CBC (low counts)' },
@@ -110,7 +109,6 @@ export function Reports({ plan, ci, reports, checkins, settings, onChange }: {
 
       {result && <Review result={result} aiEntry={aiEntry} lang={settings.lang} onConfirm={confirm} onCancel={() => setResult(null)} ci={ci} />}
 
-      {reports.length > 0 && <Patterns plan={plan} reports={reports} checkins={checkins} />}
 
       {reports.map(r => (
         <div className="card" key={r.id}>
