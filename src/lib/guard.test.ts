@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseLine } from './parser';
+import { parseLine, parseReport } from './parser';
 import { directionOf, fallbackExplanation, guardExplanation } from './guard';
 
 const anc = parseLine('Absolute Neutrophil Count 392 L cells/cumm 2000 - 7000')!;
@@ -33,5 +33,11 @@ describe('answer guard', () => {
   it('fallback states only checked facts', () => {
     expect(fallbackExplanation(anc)).toContain('below the lab');
     expect(fallbackExplanation(anc)).toContain('392');
+  });
+  it('lets a plain "you have a low count" sentence through, still blocks real diagnoses', () => {
+    const row = parseReport(['Absolute Neutrophil Count   392 L   cells/cumm   2000 - 7000']).rows[0];
+    expect(guardExplanation('Your result is below the lab\'s range. You have a low number of the cells that fight infection.', row).ok).toBe(true);
+    expect(guardExplanation('Your result is below the lab\'s range. You have neutropenia.', row).ok).toBe(false);
+    expect(guardExplanation('Your result is below the lab\'s range. This means you have an infection.', row).ok).toBe(false);
   });
 });

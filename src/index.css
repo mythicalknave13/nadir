@@ -224,3 +224,40 @@ table.values tr:last-child td { border-bottom: 0; }
 .bar > span { display: block; height: 100%; border-radius: 6px; }
 .bar-row .val { text-align: right; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .change-pct { font-size: 0.78rem; padding-left: 70px; }
+
+/* Daily check-in questions */
+.q-section { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; color: var(--muted); margin: 18px 0 6px; }
+.q-section .muted { text-transform: none; font-weight: 400; letter-spacing: 0; }
+.q-row { display: flex; flex-direction: column; gap: 6px; padding: 10px 0; border-top: 0.5px solid var(--line); }
+.q-text { font-size: 0.97rem; font-weight: 500; }
+.q-seg { overflow-x: visible; flex-wrap: nowrap; }
+.q-seg button { font-size: 0.78rem; padding: 6px 4px; white-space: normal; line-height: 1.15; min-height: 36px; }
+.q-desc { font-size: 0.82rem; color: var(--ink-2); }
+.q-extras { margin-top: 2px; }
+.q-extras .chip { font-size: 0.82rem; padding: 6px 11px; min-height: 36px; }
+.q-num { width: 140px; padding: 10px 12px; border: 0; border-radius: 10px; background: var(--grey-bg); font-size: 1rem; }
+.more-q { margin-top: 10px; border-top: 0.5px solid var(--line); padding-top: 6px; }
+.more-q summary { cursor: pointer; color: var(--tint); font-weight: 500; font-size: 0.95rem; min-height: 40px; display: flex; align-items: center; }
+.bar-row.levels { grid-template-columns: 92px 1fr 118px; }
+.bar-row.levels .val { font-weight: 500; font-size: 0.8rem; }
+.name-check { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--grey-bg); border-radius: 12px; padding: 10px 12px; margin-top: 10px; font-size: 0.92rem; }
+
+/* Call button on urgent warnings */
+.call-btn { display: flex; justify-content: center; align-items: center; min-height: 48px; margin-top: 12px; text-decoration: none; background: var(--tint); color: #fff; }
+.call-btn.urgent { background: var(--red); }
+.call-btn.urgent:hover { background: #b00012; }
+.call-missing { font-size: 0.85rem; margin: 10px 0 0; }
+
+/* Language choice and sample patient on the welcome screen */
+.welcome-lang { margin: 18px auto 4px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.welcome-lang > span { font-size: 0.9rem; color: var(--ink-2); font-weight: 600; }
+.welcome-lang small { color: var(--ink-2); font-size: 0.82rem; max-width: 320px; line-height: 1.4; }
+.welcome-lang .chips { justify-content: center; }
+.welcome-sample { text-decoration: none; }
+
+/* Free-text symptom check-in */
+.describe textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; border: 0; border-radius: 12px; background: var(--grey-bg); padding: 12px; margin: 4px 0 8px; resize: vertical; }
+.describe textarea:focus { background: #fff; box-shadow: 0 0 0 2px var(--tint); outline: none; }
+.describe-out { background: var(--tint-soft); border-radius: 12px; padding: 10px 12px; margin-top: 10px; font-size: 0.93rem; }
+.describe-out p { margin: 0 0 6px; } .describe-out p:last-child { margin: 0; font-size: 0.82rem; }
+.describe-q { font-weight: 600; }

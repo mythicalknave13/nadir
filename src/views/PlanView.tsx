@@ -36,6 +36,14 @@ export function PlanView({ plan, settings, onSettings, onChange }: { plan: Treat
             </span>
           </label>
         </div>
+        <label className="field">Temperature your team told you to call at
+          <select value={p.feverC ?? 37.5} onChange={e => setP({ ...p, feverC: +e.target.value })}>
+            <option value={37.5}>37.5 °C (Macmillan and Cancer Research UK advice)</option>
+            <option value={37.8}>37.8 °C</option>
+            <option value={38}>38.0 °C</option>
+          </select>
+          <span className="muted" style={{ display: 'block', marginTop: 4, fontWeight: 400 }}>Use the number on your chemotherapy alert card. Below 36 °C is also a reason to call.</span>
+        </label>
         <h3 style={{ marginTop: 6 }}>Blood tests your team asked for</h3>
         {p.labSchedule.map((l, i) => (
           <div key={i} className="row" style={{ margin: '8px 0' }}>
@@ -61,6 +69,18 @@ export function PlanView({ plan, settings, onSettings, onChange }: { plan: Treat
           <button className="btn" onClick={save}>{saved ? 'Saved ✓' : 'Save plan'}</button>
           <button className="btn secondary" onClick={downloadIcs}>Add to my calendar (.ics)</button>
         </div>
+      </div>
+
+      <div className="card">
+        <h2>Your oncology team</h2>
+        <p className="muted">Who to call when Nadir says "call now".</p>
+        <label className="field">Hospital or cancer centre
+          <input value={settings.teamName ?? ''} placeholder="Name of hospital or ward" onChange={e => onSettings({ ...settings, teamName: e.target.value })} autoComplete="organization" />
+        </label>
+        <label className="field">24-hour number for chemo problems
+          <input type="tel" inputMode="tel" value={settings.teamPhone ?? ''} placeholder="+91" onChange={e => onSettings({ ...settings, teamPhone: e.target.value })} />
+          <span className="muted" style={{ display: 'block', marginTop: 4, fontWeight: 400 }}>Usually on your chemotherapy alert card. Nadir shows it on every urgent warning. It stays on this device.</span>
+        </label>
       </div>
 
       <div className="card">

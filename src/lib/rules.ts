@@ -6,6 +6,7 @@ import { BY_ID, type Panel } from './dictionary';
 import type { LabRow } from './parser';
 import { findDrug, PANEL_LABEL } from './drugs';
 import type { CycleInfo } from './calendar';
+import { ratingWarnings } from './symptomSpec';
 
 export type Level = 'call_now' | 'today' | 'next_visit' | 'info';
 
@@ -26,9 +27,9 @@ export interface Warning {
 }
 
 export const RULES_CONFIG = {
-  feverC: 38.0,          // call now (CDC/ACS patient advice; ASCO/IDSA uses 38.0 sustained 1h or 38.3 once)
-  recheckLowC: 37.5,     // UK patient advice (CRUK/Macmillan/UKONS) already treats 37.5 as "call"; we ask to recheck + call if unwell
-  lowTempC: 36.0,        // below 36 with feeling unwell is also a warning sign (UKONS/CRUK)
+  feverC: 37.5,          // call now. Macmillan and CRUK patient advice: 37.5 °C or higher. A care team can set its own number in Plan.
+  recheckLowC: 37.5,     // only matters if the team's number is higher: between 37.5 and that number we ask for a recheck
+  lowTempC: 36.0,        // below 36 °C: call straight away (Macmillan, CRUK)
   ancSevere: 500,        // cells/µL; CTCAE v5 grade 4 / v6 grade 3; NICE CG151 neutropenic sepsis cut-off
   ancLow: 1000,
   pltVeryLow: 25000,     // CTCAE v5 grade 4 / v6 grade 3
@@ -45,10 +46,10 @@ export const RULES_CONFIG = {
   preChemoPlt: 100000,
   glucoseHigh: 250,      // mg/dL; CTCAE v6 grade 3 (fasting)
   sources: {
-    fever: 'ASCO/IDSA 2018 febrile neutropenia guideline; NICE CG151; CDC and Cancer Research UK patient advice',
+    fever: 'Macmillan and Cancer Research UK patient advice (37.5 °C or higher, or below 36 °C); NICE CG151',
     ctcae: 'NCI CTCAE v6.0 (2025) lab grading',
     preChemo: 'Cancer Care Ontario and drug-label thresholds (ANC 1,500, platelets 100,000); teams vary',
-    triage: 'UKONS 24-hour oncology triage tool; Cancer Research UK and Macmillan patient advice',
+    triage: 'Cancer Research UK and Macmillan patient advice',
     label: 'FDA prescribing information (DailyMed)',
   },
 };
@@ -73,22 +74,30 @@ export interface SymptomEntry {
   unwell?: boolean;           // feel generally unwell / flu-like even without fever
   noUrineDay?: boolean;       // no urine in a day
   feverMedsTaken?: boolean;   // paracetamol/ibuprofen/steroids in last 6h can hide a fever
+  ratings?: Record<string, number>;   // everyday questions (symptomSpec.ts), 0 = none
+  extras?: Record<string, boolean>;   // yes/no follow-ups to those questions
+  weightKg?: number;
 }
 
-export function symptomWarnings(s: SymptomEntry, ci: CycleInfo | null): Warning[] {
+/** The care team's own "call us at" temperature, set in Plan. Never above 38 °C. */
+export function setTeamFever(c?: number) {
+  RULES_CONFIG.feverC = c && c >= 37 && c <= 38 ? c : 37.5;
+}
+
+export function symptomWarnings(s: SymptomEntry, ci: CycleInfo | null, drugs: string[] = []): Warning[] {
   const w: Warning[] = [];
   if (s.tempC !== undefined && s.tempC >= C.feverC) {
     w.push({ id: 'fever', level: 'call_now', source: S.fever, related: ['anc'],
       title: `Temperature ${s.tempC.toFixed(1)}°C during chemo`,
-      detail: 'A fever during chemotherapy needs to be checked straight away, even if you feel well. Call your care team now. Don\'t wait to see if it settles.' });
+      detail: `A temperature of ${C.feverC.toFixed(1)}°C or more during chemotherapy needs to be checked straight away, even if you feel well. Call your 24-hour advice line now. Don't wait to see if it settles.` });
   } else if (s.tempC !== undefined && s.tempC >= C.recheckLowC) {
     w.push({ id: 'temp_recheck', level: s.unwell || s.chills ? 'call_now' : 'today', source: S.fever,
       title: `Temperature ${s.tempC.toFixed(1)}°C`,
       detail: s.unwell || s.chills ? 'A raised temperature while feeling unwell during chemo needs checking now. Call your care team.'
-        : `Check again in 1 hour. If it reaches ${C.feverC.toFixed(1)}°C, or you feel unwell or shivery, call your care team straight away.` });
-  } else if (s.tempC !== undefined && s.tempC < C.lowTempC && (s.unwell || s.chills)) {
-    w.push({ id: 'temp_low', level: 'call_now', source: S.triage, title: `Temperature ${s.tempC.toFixed(1)}°C and feeling unwell`,
-      detail: 'A low temperature with feeling unwell can also be a sign of infection during chemo. Call your care team now.' });
+        : `Your team's number is ${C.feverC.toFixed(1)}°C. Macmillan and Cancer Research UK advise calling at 37.5°C, so check again within the hour and call if it stays up, or if you feel unwell or shivery.` });
+  } else if (s.tempC !== undefined && s.tempC < C.lowTempC) {
+    w.push({ id: 'temp_low', level: 'call_now', source: S.fever, title: `Temperature ${s.tempC.toFixed(1)}°C`,
+      detail: 'Macmillan and Cancer Research UK advise calling straight away if your temperature drops below 36°C during chemo. Check the thermometer reading, then call your 24-hour advice line.' });
   }
   if (s.feverMedsTaken && s.tempC !== undefined && s.tempC < C.feverC) {
     w.push({ id: 'masked', level: 'info', source: S.triage, title: 'Paracetamol or steroids taken recently',
@@ -109,10 +118,8 @@ export function symptomWarnings(s: SymptomEntry, ci: CycleInfo | null): Warning[
   if (s.vomitingNoFluids) w.push({ id: 'vomiting', level: 'today', source: S.triage, title: 'Can\'t keep fluids down', detail: 'Contact your care team today. Dehydration can build up quickly during chemo.' });
   if (s.diarrhoea4plus) w.push({ id: 'diarrhoea', level: 'today', source: S.triage, title: 'Diarrhoea 4 or more times above usual', detail: 'Contact your care team today and keep drinking fluids.' });
   if (s.mouthSoresCantEat) w.push({ id: 'mouth', level: 'today', source: S.triage, title: 'Mouth sores stopping you eating', detail: 'Contact your care team today; they can help with pain and nutrition.' });
-  // UKONS rule: two or more "contact today" problems together are treated as urgent
-  const todays = w.filter(x => x.level === 'today' && x.id !== 'temp_recheck');
-  if (todays.length >= 2) w.unshift({ id: 'combined', level: 'call_now', source: S.triage, title: 'Several warning signs together',
-    detail: 'Having two or more of these problems at once needs checking sooner. Call your care team now.', related: todays.map(t => t.id) });
+  // Everyday questions (spec v1.2). The UKONS "two moderate problems make red" rule is not used: it has no public source we can cite.
+  w.push(...ratingWarnings(s, drugs));
   if (ci?.inNadir && !w.some(x => x.id === 'fever')) {
     w.push({ id: 'nadir_window', level: 'info', source: S.fever, title: `Day ${ci.day}: low-immunity window`,
       detail: 'Blood counts are usually lowest around now. Check your temperature twice a day and wash hands often.' });

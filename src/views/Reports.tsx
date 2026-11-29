@@ -4,11 +4,11 @@ import { extractFromPdf, type ExtractResult } from '../lib/extract';
 import { BY_ID } from '../lib/dictionary';
 import type { LabRow } from '../lib/parser';
 import { labWarnings, sortWarnings, RULES_CONFIG } from '../lib/rules';
-import { redact } from '../lib/redact';
+import { redact, sameName } from '../lib/redact';
 import { runHybrid, BlockedError, type RouteEntry } from '../lib/hybrid';
 import { directionOf, fallbackExplanation, guardExplanation, OPENING } from '../lib/guard';
 import { setPrefs } from '../lib/policy';
-import { saveReport, deleteReport, type CheckIn, type Settings, type StoredReport } from '../lib/store';
+import { saveReport, deleteReport, saveSettings, type CheckIn, type Settings, type StoredReport } from '../lib/store';
 import { sendCircleAlert } from '../lib/circle';
 import { RoutePill, WarningCard, useRouteLog, usePrefs } from './common';
 
@@ -107,7 +107,8 @@ export function Reports({ plan, ci, reports, checkins, settings, onChange }: {
 
       {error && <div className="warning today"><h3>Couldn't read that file</h3><p>{error}</p></div>}
 
-      {result && <Review result={result} aiEntry={aiEntry} lang={settings.lang} onConfirm={confirm} onCancel={() => setResult(null)} ci={ci} />}
+      {result && <Review result={result} aiEntry={aiEntry} lang={settings.lang} onConfirm={confirm} onCancel={() => setResult(null)} ci={ci} savedName={settings.patientName}
+        onSaveName={async n => { await saveSettings({ ...settings, patientName: n }); onChange(); }} />}
 
 
       {reports.map(r => (
@@ -122,12 +123,15 @@ export function Reports({ plan, ci, reports, checkins, settings, onChange }: {
   );
 }
 
-function Review({ result, aiEntry, lang, onConfirm, onCancel, ci }: { result: ExtractResult & { fileName: string }; aiEntry?: RouteEntry; lang: Settings['lang']; onConfirm: (rows: LabRow[], d: string) => void; onCancel: () => void; ci: CycleInfo | null }) {
+function Review({ result, aiEntry, lang, onConfirm, onCancel, ci, savedName, onSaveName }: { result: ExtractResult & { fileName: string }; aiEntry?: RouteEntry; lang: Settings['lang']; onConfirm: (rows: LabRow[], d: string) => void; onCancel: () => void; ci: CycleInfo | null; savedName?: string; onSaveName: (n: string) => void }) {
   const [rows, setRows] = useState(result.rows);
   const [date, setDate] = useState(normaliseDate(result.collectedOn));
   const needsCheck = rows.filter(r => r.issues.length);
   const [checked, setChecked] = useState<Record<number, boolean>>({});
   const allChecked = needsCheck.every(r => checked[rows.indexOf(r)]);
+  const reportName = result.nameOnReport;
+  const mismatch = !!(reportName && savedName && !sameName(reportName, savedName));
+  const [stillMine, setStillMine] = useState(false);
   const preview = sortWarnings(labWarnings(rows.filter((r, i) => !r.issues.length || checked[i]).map(r => ({ ...r, issues: [] })), { recentFever: false, ci }));
 
   return (
@@ -135,6 +139,16 @@ function Review({ result, aiEntry, lang, onConfirm, onCancel, ci }: { result: Ex
       <div className="spread"><h2>Check the values</h2>{result.aiUsed && <RoutePill entry={aiEntry} />}</div>
       <p className="muted">{rows.length} values found · {result.redactions} personal detail{result.redactions === 1 ? '' : 's'} removed before any AI step{result.aiUsed ? '' : ' · no AI needed, the built-in dictionary read everything'}.</p>
       {result.aiNote && <div className="notice">{result.aiNote}</div>}
+      {reportName && !mismatch && <div className="name-check">
+        <span>Name on report: <b>{reportName}</b> <span className="muted">· shown only on this device</span></span>
+        {savedName ? <span className="pill device">✓ Matches your name</span> : <button className="btn small secondary" onClick={() => onSaveName(reportName)}>That's me, remember my name</button>}
+      </div>}
+      {mismatch && <div className="warning today" role="alert">
+        <div className="level">Check whose report this is</div>
+        <h3>This report is for {reportName}, not {savedName}</h3>
+        <p style={{ margin: 0 }}>Saving someone else's results would mix them into your history and patterns. Discard it unless the name is just spelt differently.</p>
+        <label className="row" style={{ marginTop: 8, flexWrap: 'nowrap' }}><input type="checkbox" checked={stillMine} onChange={e => setStillMine(e.target.checked)} /> <span>It is my report (the name is spelt differently)</span></label>
+      </div>}
       <label className="field" style={{ maxWidth: 260, marginTop: 10 }}>Date the sample was taken
         <input type="date" value={date} onChange={e => setDate(e.target.value)} />
       </label>
@@ -142,7 +156,7 @@ function Review({ result, aiEntry, lang, onConfirm, onCancel, ci }: { result: Ex
       {needsCheck.length > 0 && <div className="notice" style={{ marginTop: 10 }}>Tick the {needsCheck.length} highlighted value{needsCheck.length > 1 ? 's' : ''} once you've compared them with your report, or remove them. Unchecked values are never used for warnings.</div>}
       {preview.length > 0 && <div style={{ marginTop: 14 }}><h3 style={{ marginBottom: 8 }}>What this report means</h3>{preview.map(w => <WarningCard key={w.id} w={w} />)}</div>}
       <div className="row" style={{ marginTop: 14 }}>
-        <button className="btn" disabled={!allChecked || !date} onClick={() => onConfirm(rows.map((r, i) => (checked[i] ? { ...r, issues: [] } : r)), date)}>Save report</button>
+        <button className="btn" disabled={!allChecked || !date || (mismatch && !stillMine)} onClick={() => onConfirm(rows.map((r, i) => (checked[i] ? { ...r, issues: [] } : r)), date)}>Save report</button>
         <button className="btn ghost" onClick={onCancel}>Discard</button>
       </div>
     </div>

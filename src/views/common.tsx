@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { LEVEL_LABEL, type Warning } from '../lib/rules';
 import { onRouteLog, routeLog, warmUpDeviceModel, type NanoStatus, type RouteEntry } from '../lib/hybrid';
 import { getPrefs, onPrefs, type PrivacyPrefs } from '../lib/policy';
+import { getTeam, telHref } from '../lib/team';
 
 export function AiBadge({ nano }: { nano: NanoStatus }) {
   const [p, setP] = useState<number | null>(null);
@@ -39,9 +40,18 @@ export function WarningCard({ w, action }: { w: Warning; action?: React.ReactNod
       <h3>{w.title}</h3>
       <p style={{ margin: 0 }}>{w.detail}</p>
       <div className="source">Source: {w.source}</div>
+      {(w.level === 'call_now' || w.level === 'today') && <CallTeam urgent={w.level === 'call_now'} />}
       {action}
     </div>
   );
+}
+
+/** Puts the team's 24-hour number one tap away on every urgent warning. */
+export function CallTeam({ urgent }: { urgent: boolean }) {
+  const t = getTeam();
+  const href = telHref(t.phone);
+  if (!href) return urgent ? <p className="muted call-missing">Add your oncology team's 24-hour number in Plan so it shows here.</p> : null;
+  return <a className={`btn call-btn ${urgent ? 'urgent' : ''}`} href={href}>Call {t.name || 'your oncology team'} · {t.phone}</a>;
 }
 
 export const fmtDate = (d: Date) => d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });

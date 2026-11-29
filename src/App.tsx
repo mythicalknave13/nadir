@@ -6,7 +6,8 @@ import { nanoStatus, setCloudModel, setSecrets, type NanoStatus } from './lib/hy
 import { setForceOnDevice } from './lib/policy';
 import { JUDGE, keepDataPermanently } from './lib/store';
 import { seedJudge } from './lib/judge';
-import { RULES_CONFIG } from './lib/rules';
+import { setTeam } from './lib/team';
+import { RULES_CONFIG, setTeamFever } from './lib/rules';
 import { Setup } from './views/Setup';
 import { Today } from './views/Today';
 import { Reports } from './views/Reports';
@@ -43,7 +44,9 @@ export default function App() {
     if (JUDGE) await seedJudge().catch(() => {});
     const [p, s, r, c] = await Promise.all([getPlan(), getSettings(), listReports(), listCheckins()]);
     setSecrets([s.patientName]);
+    setTeam(s.teamName, s.teamPhone);
     if (p) keepDataPermanently().catch(() => {});
+    setTeamFever(p?.feverC);
     setPlan(p); setSettingsState(s); setReports(r); setCheckins(c); setReady(true);
   }, []);
 
@@ -59,7 +62,7 @@ export default function App() {
     return () => clearInterval(t);
   }, [reload]);
 
-  const updateSettings = async (s: Settings) => { await saveSettings(s); setSettingsState(s); };
+  const updateSettings = async (s: Settings) => { setTeam(s.teamName, s.teamPhone); await saveSettings(s); setSettingsState(s); };
   const today = useMemo(() => new Date(), []);
   const ci = plan ? cycleInfo(plan, today) : null;
 
@@ -70,7 +73,7 @@ export default function App() {
   }
 
   if (!plan && !welcomed && !JUDGE) {
-    return <div className="app"><main><Welcome onContinue={() => { try { localStorage.setItem('nadir-welcomed', '1'); } catch { /* private mode */ } setWelcomed(true); }} /></main></div>;
+    return <div className="app"><main><Welcome lang={settings.lang} onLang={l => updateSettings({ ...settings, lang: l })} onContinue={() => { try { localStorage.setItem('nadir-welcomed', '1'); } catch { /* private mode */ } setWelcomed(true); }} /></main></div>;
   }
 
   if (!plan) {

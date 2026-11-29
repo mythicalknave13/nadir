@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseReport } from './parser';
-import { labWarnings, symptomWarnings, testGaps } from './rules';
+import { labWarnings, RULES_CONFIG, setTeamFever, symptomWarnings, testGaps } from './rules';
 import { cycleInfo, upcomingLabs, type TreatmentPlan } from './calendar';
 
 const plan: TreatmentPlan = {
@@ -13,8 +13,18 @@ describe('symptoms', () => {
   it('fever is always call-now', () => {
     expect(symptomWarnings({ tempC: 38.2 }, null)[0].level).toBe('call_now');
   });
-  it('37.6 asks for a recheck, not an alarm', () => {
-    expect(symptomWarnings({ tempC: 37.6 }, null)[0].level).toBe('today');
+  it('37.6 is "call now" by default (Macmillan, CRUK)', () => {
+    expect(symptomWarnings({ tempC: 37.6 }, null)[0].level).toBe('call_now');
+  });
+  it('a team number of 38 turns 37.6 into a recheck', () => {
+    setTeamFever(38); const w = symptomWarnings({ tempC: 37.6 }, null)[0]; setTeamFever();
+    expect(w.level).toBe('today'); expect(w.detail).toContain('37.5');
+  });
+  it('below 36 is "call now"', () => {
+    expect(symptomWarnings({ tempC: 35.6 }, null)[0].level).toBe('call_now');
+  });
+  it('a team number outside 37 to 38 is ignored', () => {
+    setTeamFever(39); expect(RULES_CONFIG.feverC).toBe(37.5); setTeamFever();
   });
 });
 

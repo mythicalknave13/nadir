@@ -23,7 +23,8 @@ export const OPENING: Record<Direction, string> = {
 const NUM = /\d+(?:[.,]\d+)?/g;
 const DOSE = /\b\d+(?:\.\d+)?\s?(?:mg|mcg|µg|g|ml|iu|units?|tablets?|tabs?|capsules?)\b/i;
 const TREATMENT = /\b(?:take|stop taking|start taking|increase|decrease|skip|double)\b[^.]{0,30}\b(?:dose|medicine|medication|tablet|chemo|pill)s?\b/i;
-const DIAGNOSIS = /\b(?:you have|you've got|this means you have|diagnos|leuka?emia|sepsis|cancer (?:has|is) (?:spread|back|worse))\b/i;
+// "You have a low neutrophil count" is a fair description; "you have an infection" or "neutropenia" is a diagnosis.
+const DIAGNOSIS = /\b(?:(?:you have|you've got|this means you have|you are suffering from)\s+(?:an?\s+)?(?:infection|neutropenia|neutropenic|an[a]?emia|leuka?emia|sepsis|cancer|disease|liver (?:damage|disease|failure)|kidney (?:damage|disease|failure)|condition|syndrome)|diagnos\w*|neutropenia|neutropenic sepsis|leuka?emia|sepsis|cancer (?:has|is) (?:spread|back|worse))\b/i;
 const WRONG: Record<Exclude<Direction, 'unknown'>, RegExp> = {
   // "below the normal range" is a correct statement, so "normal range" alone is not a contradiction
   low: /\b(?:above|higher than|within|inside|is in range|in the normal range)\b/i,

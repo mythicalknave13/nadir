@@ -1,0 +1,1325 @@
+{
+ "symptoms": [
+  {
+   "id": "nausea",
+   "question": "Have you felt sick (queasy) since your last check-in?",
+   "scale": [
+    "No",
+    "A little, but I'm eating as usual",
+    "I'm eating or drinking less than usual",
+    "I can hardly eat or drink anything"
+   ],
+   "drugs": [
+    "cisplatin (label: 'Marked nausea and vomiting occur in almost all patients')",
+    "carboplatin (label: vomiting in 65%; 'significantly less emetogenic than cisplatin')",
+    "doxorubicin (most common >10%)",
+    "cyclophosphamide (most common)",
+    "oxaliplatin (most common, adjuvant)",
+    "docetaxel",
+    "irinotecan (≥30%)",
+    "gemcitabine (≥20%, nausea/vomiting)",
+    "capecitabine (>30%)",
+    "paclitaxel (nausea and vomiting 52%, Table 10)",
+    "pembrolizumab (≥20%)",
+    "nivolumab (≥20%)"
+   ],
+   "timing": "Carboplatin label: 'Both nausea and vomiting usually cease within 24 hours of treatment'. Macmillan: 'do not worry if you cannot eat much for a couple of days after chemotherapy'. Peak day per drug: NO SOURCE. MASCC/ESMO 2023 guideline time windows: acute nausea and vomiting 0–24 hours after chemotherapy, delayed 24–120 hours (overall 0–120 hours; via search extract of the guideline). The same guideline classes cisplatin, and cyclophosphamide with an anthracycline in women with breast cancer, as high emetic risk (more than 90% risk of vomiting in the first 24 hours without prophylaxis).",
+   "contact_today": "Still feeling sick: Macmillan says to contact the hospital as soon as possible.",
+   "call_now": "NO SOURCE",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=69",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76aea034-6d58-4390-a164-36aa09c1f101",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48aa7ef3-9f44-2a08-e054-00144ff88e88",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00634b2b-4e48-4178-8877-28582af894ad",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5bad5bfc-12c0-46a2-8355-1028f108ecbf",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e51a62ba-d163-4c57-835c-8c86cf097e40",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6417655-9448-4886-ba03-f57f36bcbd14",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e518dfc6-7e93-4fee-a66c-51e1ab71c056",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73ae04d8-38f9-4d3d-b0c2-71d22af1fc86",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=56441153-a1e5-4fdc-96d6-f21baa6b5fbe",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e4be6cbf-72b9-4f7f-9b1b-459b2d35961a",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f570b9c4-6846-4de2-abfa-4d0a4ae4e394",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://www.esmoopen.com/article/S2059-7029(23)01436-9/fulltext"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "vomiting",
+   "question": "Have you been sick (vomited)? How many times in the last 24 hours?",
+   "scale": [
+    "Number of times in 24 hours: 0 / 1 / 2 or more"
+   ],
+   "drugs": [
+    "cisplatin",
+    "carboplatin (65%)",
+    "doxorubicin",
+    "cyclophosphamide",
+    "oxaliplatin (emesis)",
+    "docetaxel",
+    "irinotecan",
+    "gemcitabine",
+    "paclitaxel",
+    "pembrolizumab (with chemo)",
+    "nivolumab"
+   ],
+   "timing": "Carboplatin label: usually cease within 24 hours of treatment. Other drugs: NO SOURCE. MASCC/ESMO 2023: acute 0–24 hours, delayed 24–120 hours after chemotherapy.",
+   "contact_today": "NO SOURCE (non-UKONS sources give no separate same-day tier)",
+   "call_now": "Vomited more than once in 24 hours: Macmillan says contact the hospital as soon as possible. CRUK lists being sick among signs of infection and says to contact the advice line immediately.",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=82",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48aa7ef3-9f44-2a08-e054-00144ff88e88",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76aea034-6d58-4390-a164-36aa09c1f101",
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects",
+    "https://www.esmoopen.com/article/S2059-7029(23)01436-9/fulltext"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "diarrhoea",
+   "question": "Have you had loose or watery poo? How many more times a day than is normal for you?",
+   "scale": [
+    "No change",
+    "A little looser or more often",
+    "4 to 6 more times a day than normal, or it is stopping me doing everyday things",
+    "7 or more extra times a day, or I can't look after myself",
+    "Extra yes/no: any at night? blood in it? stoma bag filling more than usual? anti-diarrhoea tablets not working after 24 hours?"
+   ],
+   "drugs": [
+    "irinotecan (early and late diarrhoea; 'Late diarrhea can be life threatening')",
+    "capecitabine (>30%)",
+    "fluorouracil (warning 5.5)",
+    "oxaliplatin (most common)",
+    "docetaxel",
+    "cyclophosphamide",
+    "paclitaxel (38%)",
+    "pembrolizumab (≥20%)",
+    "nivolumab (≥20%)"
+   ],
+   "timing": "Macmillan: 'usually in the first few days.' Irinotecan label: early diarrhoea 'during or shortly after infusion'; late diarrhoea 'generally occurring more than 24 hours after administration'; 'median time to the onset of late diarrhea was 5 days with 3-week dosing and 11 days with weekly dosing.' ICIs: immune-mediated reactions 'can occur at any time', including after discontinuation.",
+   "contact_today": "Any change in bowel habit: CRUK says contact the advice line. Macmillan says tell your nurse or doctor about diarrhoea or increased stoma output.",
+   "call_now": "EMERGENCY PER SOURCE. Macmillan says contact the hospital straight away for: diarrhoea at night, more than 4 times in a day, a moderate or severe increase in stoma output, or anti-diarrhoea medicine not working within 24 hours. CRUK lists 4 or more loose, watery bowel movements in 24 hours as an infection sign (contact the advice line immediately). Irinotecan label: late diarrhoea can be life-threatening. ESMO diarrhoea guideline (2018) lists these as warning signs of a potentially complicated course: fever, massive dehydration, blood loss, delirium, reduced urine output, abdominal cramps not relieved by loperamide, inability to eat; and says patients should record the number of stools and report fever or dizziness on standing. ESMO defines diarrhoea objectively as more than three unformed stools in 24 hours (Macmillan's contact point is more than 4 in a day).",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=51",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e518dfc6-7e93-4fee-a66c-51e1ab71c056",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=56441153-a1e5-4fdc-96d6-f21baa6b5fbe",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b34cbf2-66f9-48a4-b41f-deb84ba8e8c4",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e51a62ba-d163-4c57-835c-8c86cf097e40",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f570b9c4-6846-4de2-abfa-4d0a4ae4e394",
+    "https://pubmed.ncbi.nlm.nih.gov/29931177/"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "constipation",
+   "question": "Have you had trouble opening your bowels (constipation)?",
+   "scale": [
+    "No",
+    "Now and then",
+    "Most days, and I'm using laxatives regularly",
+    "Very bad, nothing is working",
+    "Extra: days since last bowel movement (number)"
+   ],
+   "drugs": [
+    "irinotecan (≥30%)",
+    "docetaxel",
+    "pembrolizumab (≥20%)",
+    "nivolumab (≥20%)",
+    "Macmillan: 'Some chemotherapy drugs, anti-sickness drugs and painkillers can cause constipation.'"
+   ],
+   "timing": "NO SOURCE",
+   "contact_today": "Macmillan: tell your nurse or doctor if you are constipated (no timeframe given). CRUK: contact the advice line about any change in bowel habit.",
+   "call_now": "NO SOURCE",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=50",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e518dfc6-7e93-4fee-a66c-51e1ab71c056",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6417655-9448-4886-ba03-f57f36bcbd14",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f570b9c4-6846-4de2-abfa-4d0a4ae4e394",
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "mouth_sores",
+   "question": "Is your mouth or throat sore, or do you have mouth ulcers?",
+   "scale": [
+    "No",
+    "A little sore",
+    "Sore or ulcers, but I can still eat and drink",
+    "So sore it is hard to eat or drink"
+   ],
+   "drugs": [
+    "fluorouracil (warning 5.8 mucositis)",
+    "capecitabine (stomatitis >30% in one study)",
+    "oxaliplatin (stomatitis)",
+    "docetaxel (mucositis)",
+    "irinotecan (mucositis)",
+    "paclitaxel (31%)",
+    "nivolumab (stomatitis with AVD)"
+   ],
+   "timing": "Macmillan: 'You may get mouth ulcers about 5 to 10 days after treatment.'",
+   "contact_today": "Macmillan: always tell your doctor or chemotherapy nurse about mouth ulcers or other mouth problems (no timeframe given).",
+   "call_now": "CRUK lists a sore mouth or sore throat among infection signs: contact the advice line immediately.",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=69",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b34cbf2-66f9-48a4-b41f-deb84ba8e8c4",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=56441153-a1e5-4fdc-96d6-f21baa6b5fbe",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e4be6cbf-72b9-4f7f-9b1b-459b2d35961a"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "decreased_appetite",
+   "question": "How has your appetite been?",
+   "scale": [
+    "Normal",
+    "A bit less, but eating as usual",
+    "I'm eating less than usual",
+    "I'm hardly eating and losing weight"
+   ],
+   "drugs": [
+    "docetaxel (anorexia)",
+    "irinotecan (anorexia ≥30%)",
+    "pembrolizumab (≥20%)",
+    "nivolumab (≥20%)"
+   ],
+   "timing": "Macmillan: 'do not worry if you cannot eat much for a couple of days after chemotherapy.'",
+   "contact_today": "NO SOURCE",
+   "call_now": "NO SOURCE",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=175",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6417655-9448-4886-ba03-f57f36bcbd14",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e518dfc6-7e93-4fee-a66c-51e1ab71c056"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "taste_changes",
+   "question": "Does food or drink taste different?",
+   "scale": [
+    "No",
+    "A little different, I eat as usual",
+    "Different or unpleasant, and I've changed what I eat"
+   ],
+   "drugs": [
+    "docetaxel (dysgeusia)",
+    "carboplatin ('change in taste ... reported in only 1%')"
+   ],
+   "timing": "Macmillan: 'Taste changes usually get better after treatment finishes.' Onset/peak: NO SOURCE.",
+   "contact_today": "NO SOURCE",
+   "call_now": "NO SOURCE",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=211",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6417655-9448-4886-ba03-f57f36bcbd14",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48aa7ef3-9f44-2a08-e054-00144ff88e88"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "fatigue",
+   "question": "How tired have you felt?",
+   "scale": [
+    "Not tired",
+    "Tired, but rest helps",
+    "Tired even after rest, and it stops me doing everyday jobs",
+    "Tired even after rest, and I need help looking after myself"
+   ],
+   "drugs": [
+    "oxaliplatin",
+    "docetaxel (asthenia)",
+    "irinotecan (asthenia)",
+    "capecitabine",
+    "pembrolizumab (≥20%)",
+    "nivolumab (≥20%)"
+   ],
+   "timing": "Macmillan: 'It is often worse towards the end of treatment and for some weeks after it has finished' and 'it can be 3 or 4 months until you feel back to normal.'",
+   "cumulative": true,
+   "contact_today": "Macmillan: tell your doctor or nurse about lack of energy together with breathlessness, dizziness or pale skin (possible low red cells).",
+   "call_now": "CRUK lists feeling generally unwell and unable to get out of bed among infection signs: contact the advice line immediately.",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=84",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f570b9c4-6846-4de2-abfa-4d0a4ae4e394",
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects"
+   ]
+  },
+  {
+   "id": "numbness_tingling",
+   "question": "Have you had numbness, tingling or pins and needles in your hands or feet?",
+   "scale": [
+    "No",
+    "Mild",
+    "It makes everyday tasks harder (for example buttons, writing, walking)",
+    "It stops me looking after myself",
+    "Extra yes/no: does cold make it worse? (oxaliplatin)"
+   ],
+   "drugs": [
+    "oxaliplatin (acute and delayed neuropathy)",
+    "paclitaxel (60% any; 'clearly dose related')",
+    "docetaxel",
+    "cisplatin (neuropathies 'may be irreversible')",
+    "carboplatin ('cumulative neurotoxicity' with prolonged treatment)",
+    "pembrolizumab/nivolumab (peripheral neuropathy in combination regimens)"
+   ],
+   "timing": "Oxaliplatin label: acute neuropathy 'occurs within hours or 2 days following a dose, resolves within 14 days', 'precipitated or exacerbated by exposure to cold'; delayed neuropathy is 'persistent (greater than 14 days)'. Macmillan: 'usually ... gradually gets better when chemotherapy is over, but sometimes it is permanent.'",
+   "cumulative": true,
+   "contact_today": "Macmillan says it is important to tell your doctor. CRUK says tell your healthcare team about any numbness or tingling. (No timeframe given.)",
+   "call_now": "NO SOURCE",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=223",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e51a62ba-d163-4c57-835c-8c86cf097e40",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e4be6cbf-72b9-4f7f-9b1b-459b2d35961a",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48aa7ef3-9f44-2a08-e054-00144ff88e88",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76aea034-6d58-4390-a164-36aa09c1f101",
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects"
+   ]
+  },
+  {
+   "id": "hand_foot_syndrome",
+   "question": "Are the palms of your hands or soles of your feet red, sore, peeling or blistered?",
+   "scale": [
+    "No",
+    "Red or swollen but not painful",
+    "Peeling, blisters or cracks with pain, making everyday tasks harder",
+    "Severe, painful, and stopping me looking after myself"
+   ],
+   "drugs": [
+    "capecitabine (>30%)",
+    "fluorouracil (warning 5.6)"
+   ],
+   "timing": "Capecitabine label: 'median time to onset of grades 1 to 3 PPES was 2.6 months (range: 11 days to 1 year).'",
+   "contact_today": "Macmillan: tell your cancer doctor or nurse about any skin changes (no timeframe given).",
+   "call_now": "NO SOURCE for hand-foot syndrome specifically. (CRUK lists skin redness, heat, swelling or pain among infection signs, but does not mention hand-foot syndrome. Clinician to decide whether it applies.)",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=297",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=56441153-a1e5-4fdc-96d6-f21baa6b5fbe",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b34cbf2-66f9-48a4-b41f-deb84ba8e8c4",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "rash",
+   "question": "Do you have a new rash?",
+   "scale": [
+    "No",
+    "Yes, it doesn't bother me",
+    "Yes, it is itchy or sore",
+    "Yes, it covers a large part of my body or is very uncomfortable",
+    "Extra yes/no: tiny red or purple spots that don't fade?"
+   ],
+   "drugs": [
+    "pembrolizumab (≥20%)",
+    "nivolumab (≥20%)",
+    "gemcitabine (≥20%)",
+    "docetaxel (skin reactions)"
+   ],
+   "timing": "Docetaxel label: 'Eruptions generally occurred within 1 week after docetaxel infusion, recovered before the next infusion'. ICIs: 'can occur at any time after starting treatment' and 'after discontinuation'.",
+   "contact_today": "Macmillan: tell your cancer doctor or nurse about any skin changes or rashes (no timeframe given).",
+   "call_now": "CRUK: contact the advice line straight away for tiny red or purple spots (petechiae). CRUK lists skin redness, heat, swelling or pain among infection signs (contact immediately).",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=299",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6417655-9448-4886-ba03-f57f36bcbd14",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73ae04d8-38f9-4d3d-b0c2-71d22af1fc86",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f570b9c4-6846-4de2-abfa-4d0a4ae4e394",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "itching",
+   "question": "Has your skin been itchy?",
+   "scale": [
+    "No",
+    "In one small area",
+    "Widespread, comes and goes",
+    "Widespread and constant, or stopping me sleeping"
+   ],
+   "drugs": [
+    "pembrolizumab (pruritus ≥20%)",
+    "nivolumab (pruritus ≥20%)"
+   ],
+   "timing": "ICIs: any time, including after discontinuation. Otherwise NO SOURCE.",
+   "contact_today": "Macmillan: tell your cancer doctor or nurse about skin changes (no timeframe given).",
+   "call_now": "NO SOURCE",
+   "sources": [
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f570b9c4-6846-4de2-abfa-4d0a4ae4e394",
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=298",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "hair_loss",
+   "question": "Have you noticed hair loss?",
+   "scale": [
+    "No",
+    "Some, only noticeable close up",
+    "A lot, noticeable to others"
+   ],
+   "drugs": [
+    "doxorubicin (most common)",
+    "paclitaxel (87%)",
+    "docetaxel",
+    "cyclophosphamide",
+    "irinotecan",
+    "capecitabine (one study)",
+    "cisplatin/carboplatin (alopecia in combination studies)"
+   ],
+   "timing": "Macmillan: 'usually starts within a few weeks of starting chemotherapy but can start within a few days'; 'You will probably have a full head of hair after 3 to 6 months.'",
+   "contact_today": "NO SOURCE",
+   "call_now": "NO SOURCE",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=290",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00634b2b-4e48-4178-8877-28582af894ad",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e4be6cbf-72b9-4f7f-9b1b-459b2d35961a"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "pain_general",
+   "question": "Have you had pain? Where?",
+   "scale": [
+    "No pain",
+    "Mild pain",
+    "Moderate pain, making everyday tasks harder",
+    "Severe pain, stopping me looking after myself",
+    "Extra yes/no: is it new since treatment started? is it chest pain?"
+   ],
+   "drugs": [
+    "docetaxel",
+    "irinotecan",
+    "pembrolizumab (≥20%)",
+    "nivolumab (musculoskeletal pain)"
+   ],
+   "timing": "NO SOURCE",
+   "contact_today": "NO SOURCE",
+   "call_now": "EMERGENCY PER SOURCE. CRUK lists new pain anywhere in the body (not there before treatment) as an infection sign: contact the advice line immediately. Macmillan: sharp chest pain that may be worse when coughing or breathing in can be a sign of a blood clot, so contact the hospital straight away on the 24-hour number.",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=89",
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "muscle_joint_pain",
+   "question": "Have your muscles or joints ached?",
+   "scale": [
+    "No",
+    "Mild aching",
+    "Moderate, making everyday tasks harder",
+    "Severe, stopping me looking after myself"
+   ],
+   "drugs": [
+    "paclitaxel (myalgia/arthralgia 60% any)",
+    "docetaxel (myalgia)",
+    "nivolumab (arthralgia ≥20%)"
+   ],
+   "timing": "NO SOURCE",
+   "contact_today": "NO SOURCE",
+   "call_now": "EMERGENCY PER SOURCE. CRUK lists extreme shivering or muscle pain among signs needing a 999 call or A&E immediately. CRUK lists flu-like aching muscles among infection signs (contact the advice line immediately).",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=194",
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=183",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e4be6cbf-72b9-4f7f-9b1b-459b2d35961a",
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "shortness_of_breath",
+   "question": "Have you felt short of breath?",
+   "scale": [
+    "No",
+    "Only when I do a lot (for example climbing stairs)",
+    "When I do very little (for example dressing or walking across a room)",
+    "Even when resting",
+    "Extra yes/no: did it come on suddenly?"
+   ],
+   "drugs": [
+    "gemcitabine (dyspnea ≥20%; pulmonary toxicity)",
+    "docetaxel",
+    "pembrolizumab (≥20%; pneumonitis)",
+    "nivolumab (≥20%)"
+   ],
+   "timing": "Gemcitabine label: 'onset of pulmonary symptoms may occur up to 2 weeks after the last dose'. ICIs: any time incl. after discontinuation.",
+   "contact_today": "CRUK: tell your doctor or nurse if you feel breathless. Macmillan: tell your doctor or nurse about breathlessness together with tiredness or dizziness.",
+   "call_now": "EMERGENCY PER SOURCE. Macmillan: sudden breathlessness can be a sign of a blood clot, so contact the hospital straight away. CRUK: contact the advice line immediately if you become breathless or have leg swelling, and call 999 or go to A&E for severe breathlessness.",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=272",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73ae04d8-38f9-4d3d-b0c2-71d22af1fc86",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f570b9c4-6846-4de2-abfa-4d0a4ae4e394"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "cough",
+   "question": "Have you had a cough?",
+   "scale": [
+    "No",
+    "Mild",
+    "Moderate, making everyday tasks harder",
+    "Severe",
+    "Extra yes/no: coughing up green phlegm? came on suddenly?"
+   ],
+   "drugs": [
+    "pembrolizumab (≥20%)",
+    "nivolumab (≥20%)"
+   ],
+   "timing": "NO SOURCE",
+   "contact_today": "NO SOURCE",
+   "call_now": "CRUK lists coughing up green phlegm as an infection sign: contact the advice line immediately. Macmillan lists sudden coughing as a possible blood-clot sign: contact the hospital straight away.",
+   "sources": [
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects",
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=271",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "fever_temperature",
+   "question": "What is your temperature now? (Use your thermometer.)",
+   "scale": [
+    "Number in °C (one decimal place)",
+    "Extra yes/no: do you feel generally unwell? taken paracetamol or steroids in the last few hours?",
+    "Extra: where measured (mouth / armpit). IDSA 2010 (clinician guideline): 'Use of axillary temperatures is discouraged, because they may not accurately reflect core body temperature.' The patient prompt should still accept any thermometer reading; see call_now."
+   ],
+   "drugs": [
+    "All myelosuppressive agents in scope (see labs/ANC). Fever listed as common: cyclophosphamide, gemcitabine, irinotecan, pembrolizumab (pyrexia), nivolumab (pyrexia)"
+   ],
+   "timing": "The risk window follows the neutrophil low point (nadir); see labs, e.g. doxorubicin day 10–14, fluorouracil day 9–14, paclitaxel median day 11, carboplatin about day 21. How many weeks after the last dose to keep the fever rule active: NO SOURCE outside UKONS (configurable). Macmillan: 'Your resistance to infection is usually lowest 7 to 14 days after chemotherapy.' ESMO FN guideline 2016: 'Most standard-dose ChT regimens are associated with 6–8 days of neutropaenia.'",
+   "cumulative": null,
+   "contact_today": "Not applicable. All allowed sources treat fever during chemotherapy as needing contact straight away.",
+   "call_now": "EMERGENCY PER SOURCE. Macmillan: contact the hospital straight away on the 24-hour number if your temperature goes over 37.5°C (99.5°F) or below 36°C (96.8°F), if you suddenly feel unwell even with a normal temperature, or if you have signs of infection. CRUK: a temperature of 37.5°C or higher, or below 36°C, is an infection sign, so contact the advice line immediately. Macmillan: paracetamol can lower your temperature and hide an infection. Clinician thresholds (not for patient display): NICE CG151 uses a temperature higher than 38°C with neutrophils ≤0.5×10^9/L; CTCAE v6 febrile neutropenia uses >38.3°C, or ≥38°C for more than one hour. India: no published patient-facing fever cut-off was found in ICMR, TMC or NCG documents (NO SOURCE). ICMR AMRTG 2025 has a febrile neutropenia chapter for clinicians. Clinician definitions that differ from the patient prompt (not for patient display): IDSA 2010: fever = 'a single oral temperature measurement of ≥ 38.3°C (101°F) or a temperature of ≥ 38.0°C (100.4°F) sustained over a 1-h period'. ESMO 2016: febrile neutropaenia = 'an oral temperature of >38.3°C or two consecutive readings of >38.0°C for 2 h' with ANC <0.5 × 10^9/l or expected to fall below it. NHS general adult guidance: 'A high temperature is usually considered to be 38C or above' (not chemotherapy-specific). NCCN: primary text not accessible, NO SOURCE. Low-temperature cut-off (<36°C): no IDSA/ESMO equivalent found (NO SOURCE outside Macmillan/CRUK).",
+   "sources": [
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://www.macmillan.org.uk/cancer-information-and-support/impacts-of-cancer/infection",
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects",
+    "https://www.nice.org.uk/guidance/cg151/chapter/Recommendations",
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=85",
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=6",
+    "https://amrtg.icmr.org.in/section-info/17/1",
+    "https://doi.org/10.1093/annonc/mdw325",
+    "https://doi.org/10.1093/cid/cir073",
+    "https://doi.org/10.1200/JCO.2017.77.6211",
+    "https://www.nhs.uk/conditions/fever-in-adults/"
+   ]
+  },
+  {
+   "id": "chills",
+   "question": "Have you felt cold and shivery, or had shaking you can't stop?",
+   "scale": [
+    "No",
+    "Feeling cold or shivery",
+    "Shaking all over",
+    "Extreme shivering"
+   ],
+   "drugs": [
+    "NO SOURCE (not extracted from labels in v1)"
+   ],
+   "timing": "NO SOURCE",
+   "contact_today": "Not applicable. Sources treat this as a possible sign of infection.",
+   "call_now": "EMERGENCY PER SOURCE. CRUK: feeling cold and shivery is an infection sign (contact the advice line immediately), and extreme shivering means call 999 or go to A&E. Macmillan lists feeling shivery and shaking among infection symptoms (contact the hospital straight away).",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=83",
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "anxiety",
+   "question": "Have you felt worried, anxious or on edge?",
+   "scale": [
+    "No",
+    "A little",
+    "Quite a lot, making everyday tasks harder",
+    "Very much, stopping me looking after myself"
+   ],
+   "drugs": [
+    "NO SOURCE (labels not mapped). Macmillan: 'Some drugs can make you feel anxious, restless, dizzy, sleepy or have headaches.'"
+   ],
+   "timing": "NO SOURCE",
+   "contact_today": "Macmillan: if treatment makes you anxious or restless, tell your cancer doctor or nurse (no timeframe given).",
+   "call_now": "NO SOURCE",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=234",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "sad_mood",
+   "question": "Have you felt low, sad or down?",
+   "scale": [
+    "No",
+    "A little",
+    "Quite a lot, making everyday tasks harder",
+    "Very much, stopping me looking after myself"
+   ],
+   "drugs": [
+    "NO SOURCE"
+   ],
+   "timing": "NO SOURCE",
+   "contact_today": "NO SOURCE",
+   "call_now": "NO SOURCE",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=236"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "insomnia",
+   "question": "Have you had trouble sleeping (getting to sleep, staying asleep or waking too early)?",
+   "scale": [
+    "No",
+    "A little",
+    "Moderate",
+    "Severe"
+   ],
+   "drugs": [
+    "NO SOURCE"
+   ],
+   "timing": "NO SOURCE",
+   "contact_today": "NO SOURCE",
+   "call_now": "NO SOURCE",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=237"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "ringing_in_ears",
+   "question": "Have you had ringing or buzzing in your ears, or any change in your hearing?",
+   "scale": [
+    "No",
+    "Mild",
+    "Moderate, making everyday tasks harder",
+    "Severe",
+    "Extra yes/no: any change in hearing?"
+   ],
+   "drugs": [
+    "cisplatin ('ototoxicity which is cumulative and may be severe'; tinnitus and/or high-frequency hearing loss)",
+    "carboplatin (ototoxicity ~1%)",
+    "docetaxel (ototoxicity listed)"
+   ],
+   "timing": "Cisplatin label: 'Ototoxicity can occur during treatment or be delayed.'",
+   "cumulative": true,
+   "contact_today": "Macmillan: tell your cancer doctor or nurse about any changes. CRUK: tell your healthcare team about any change in hearing. (No timeframe given.)",
+   "call_now": "NO SOURCE",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=26",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76aea034-6d58-4390-a164-36aa09c1f101",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48aa7ef3-9f44-2a08-e054-00144ff88e88",
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=25",
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects"
+   ]
+  },
+  {
+   "id": "limb_swelling",
+   "question": "Have you had swelling in an arm or leg?",
+   "scale": [
+    "No",
+    "Slight, only noticeable close up",
+    "Clearly swollen, making everyday tasks harder",
+    "Very swollen, stopping me looking after myself",
+    "Extra yes/no: only one side? red, hot or throbbing?"
+   ],
+   "drugs": [
+    "docetaxel (fluid retention; boxed warning)",
+    "gemcitabine (edema ≥20%)",
+    "capecitabine (edema in one study)"
+   ],
+   "timing": "Docetaxel label: 'median cumulative dose to onset of moderate or severe fluid retention was 819 mg/m2'; resolution median 16 weeks after last infusion.",
+   "cumulative": true,
+   "contact_today": "NO SOURCE",
+   "call_now": "EMERGENCY PER SOURCE. Macmillan: throbbing pain, redness or swelling in an arm or leg can be a sign of a blood clot, so contact the hospital straight away on the 24-hour number. CRUK: contact the advice line immediately for leg swelling or breathlessness.",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=88",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6417655-9448-4886-ba03-f57f36bcbd14",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73ae04d8-38f9-4d3d-b0c2-71d22af1fc86"
+   ]
+  },
+  {
+   "id": "bruising_bleeding",
+   "question": "Have you had any unusual bruising or bleeding (nose, gums, urine, poo)?",
+   "scale": [
+    "No",
+    "A bruise in one place, or a small bleed that stopped by itself",
+    "Bruises in several places",
+    "Bleeding that won't stop",
+    "Extra yes/no: tiny red or purple spots on the skin?"
+   ],
+   "drugs": [
+    "All thrombocytopenia-causing agents, e.g. carboplatin, cisplatin, gemcitabine, oxaliplatin, irinotecan, fluorouracil (see labs: platelets)"
+   ],
+   "timing": "Follows platelet nadir (carboplatin ~day 21; cisplatin days 18-23; cyclophosphamide weeks 1-2).",
+   "contact_today": "Macmillan: tell your doctor or nurse about any unexplained bruising or bleeding.",
+   "call_now": "CRUK: contact the advice line straight away for tiny red or purple spots (petechiae). Bleeding that won't stop: NO SOURCE outside UKONS.",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=135",
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=272",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "painful_urination",
+   "question": "Does it hurt or burn when you pass urine (wee), or are you going more often?",
+   "scale": [
+    "No",
+    "Mild",
+    "Moderate, making everyday tasks harder",
+    "Severe",
+    "Extra yes/no: blood in urine? cloudy or smelly urine?"
+   ],
+   "drugs": [
+    "cyclophosphamide (hemorrhagic cystitis, hematuria)",
+    "gemcitabine (hematuria ≥20%)"
+   ],
+   "timing": "NO SOURCE",
+   "contact_today": "NO SOURCE",
+   "call_now": "CRUK lists pain when passing urine, going more often, or cloudy or smelly urine among infection signs: contact the advice line immediately. Cyclophosphamide label: haemorrhagic cystitis and blood in urine can occur.",
+   "sources": [
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5bad5bfc-12c0-46a2-8355-1028f108ecbf",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73ae04d8-38f9-4d3d-b0c2-71d22af1fc86",
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=249",
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=244"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "abdominal_pain",
+   "question": "Have you had pain in your tummy (belly)?",
+   "scale": [
+    "No",
+    "Mild",
+    "Moderate, making everyday tasks harder",
+    "Severe, stopping me looking after myself"
+   ],
+   "drugs": [
+    "irinotecan (≥30%)",
+    "capecitabine (>30% in pooled CRC)",
+    "pembrolizumab (≥20%)",
+    "nivolumab"
+   ],
+   "timing": "NO SOURCE",
+   "contact_today": "NO SOURCE",
+   "call_now": "CRUK lists new pain anywhere in the body (not there before treatment) as an infection sign: contact the advice line immediately.",
+   "sources": [
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e518dfc6-7e93-4fee-a66c-51e1ab71c056",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=56441153-a1e5-4fdc-96d6-f21baa6b5fbe",
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=44",
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "confusion_caregiver",
+   "question": "For the carer: has the person seemed confused, muddled, very drowsy, or had slurred speech?",
+   "scale": [
+    "No",
+    "A little muddled",
+    "Clearly confused, needs help with everyday tasks",
+    "Very confused, slurred speech, or hard to wake"
+   ],
+   "drugs": [
+    "NO SOURCE"
+   ],
+   "timing": "ICIs: immune-mediated reactions can occur at any time, including after discontinuation (ICI labels).",
+   "contact_today": "NO SOURCE",
+   "call_now": "EMERGENCY PER SOURCE. CRUK: slurred speech or confusion means call 999 or go to A&E immediately.",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=235",
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "weight",
+   "question": "What is your weight today?",
+   "scale": [
+    "Number in kg; app compares with starting weight (CTCAE bands: 5%, 10%, 20% loss)"
+   ],
+   "drugs": [
+    "NO SOURCE"
+   ],
+   "timing": "NO SOURCE",
+   "contact_today": "NO SOURCE",
+   "call_now": "NO SOURCE",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=173"
+   ],
+   "cumulative": null
+  },
+  {
+   "id": "fluid_intake_urine_output",
+   "question": "How much have you drunk today, and have you been passing urine as usual?",
+   "scale": [
+    "Drinks: number of glasses/mL",
+    "Urine: as usual / less than usual / none in the last day"
+   ],
+   "drugs": [
+    "cisplatin (Macmillan: nurses 'may also ask you to record how much fluid you drink and the amount of urine (pee) you pass')"
+   ],
+   "timing": "NO SOURCE",
+   "contact_today": "NO SOURCE",
+   "call_now": "EMERGENCY PER SOURCE. CRUK: passing no urine in a day means call 999 or go to A&E immediately.",
+   "sources": [
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76aea034-6d58-4390-a164-36aa09c1f101",
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=175",
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=172",
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects"
+   ],
+   "cumulative": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "haemoglobin",
+   "why": "Chemotherapy can reduce red cells (anaemia); Macmillan lists symptoms 'pale skin, lack of energy, feeling breathless, feeling dizzy and light-headed'.",
+   "drugs": [
+    "carboplatin ('Anemia may be cumulative')",
+    "capecitabine (anemia most common in CRC pool)",
+    "gemcitabine",
+    "irinotecan",
+    "docetaxel",
+    "paclitaxel (Hb <11 g/dL in 78%)",
+    "oxaliplatin"
+   ],
+   "pattern": "Carboplatin label: 'Anemia may be cumulative and may require transfusion support.' Nadir day for Hb: NO SOURCE.",
+   "meaningful_change": "CTCAE v6 Anemia: G1 'Hemoglobin (Hgb) <LLN - 10.0 g/dL; <LLN - 6.2 mmol/L; <LLN - 100 g/L'; G2 'Hgb <10.0 - 8.0 g/dL; <6.2 - 4.9 mmol/L; <100 - 80 g/L'; G3 'Hgb <8.0 g/dL; <4.9 mmol/L; <80 g/L; transfusion indicated'; G4 'Life-threatening consequences; urgent intervention indicated'. Units: CTCAE gives g/dL, mmol/L and g/L; India vs UK lab unit convention: NO SOURCE.",
+   "pre_cycle_check": "Varies by protocol. Hb pre-cycle threshold in scoped labels: NO SOURCE.",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=4",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48aa7ef3-9f44-2a08-e054-00144ff88e88",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e4be6cbf-72b9-4f7f-9b1b-459b2d35961a"
+   ]
+  },
+  {
+   "id": "wbc",
+   "why": "White cells fight infection; low counts raise infection risk (Macmillan).",
+   "drugs": [
+    "cisplatin",
+    "carboplatin",
+    "cyclophosphamide",
+    "paclitaxel (leukopenia <4000 in 90%)",
+    "irinotecan"
+   ],
+   "pattern": "Cisplatin: nadirs in platelets and leukocytes 'between days 18 to 23 (range 7.5 to 45) with most patients recovering by day 39 (range 13 to 62)'. Cyclophosphamide: leukocyte nadir 'usually reached in weeks 1 and 2'.",
+   "meaningful_change": "CTCAE v6 White blood cell decreased: G1 '<LLN - 3000/mm3; <LLN - 3.0 x 10^9/L'; G2 '<3000 - 2000/mm3; <3.0 - 2.0 x 10^9/L'; G3 '<2000 - 1000/mm3; <2.0 - 1.0 x 10^9/L'; G4 '<1000/mm3; <1.0 x 10^9/L'.",
+   "pre_cycle_check": "Varies by protocol. Cisplatin label: repeat course not until 'WBC ≥ 4,000/mm3' (and platelets ≥100,000/mm3).",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=173",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76aea034-6d58-4390-a164-36aa09c1f101",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5bad5bfc-12c0-46a2-8355-1028f108ecbf",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy"
+   ]
+  },
+  {
+   "id": "anc",
+   "why": "Neutropenia + fever = febrile neutropenia / neutropenic sepsis (NICE: neutrophils ≤0.5×10^9/L with temp >38°C or sepsis signs).",
+   "drugs": [
+    "docetaxel (boxed warning)",
+    "paclitaxel",
+    "doxorubicin",
+    "fluorouracil",
+    "carboplatin",
+    "cisplatin",
+    "cyclophosphamide",
+    "gemcitabine",
+    "irinotecan",
+    "oxaliplatin",
+    "capecitabine"
+   ],
+   "pattern": "Label nadirs: docetaxel 'median time to nadir was 7 days', severe neutropenia median duration 7 days; doxorubicin (q21d) 'nadir 10 to 14 days after administration with recovery usually occurring by day 21'; fluorouracil 'commonly occurs between 9 and 14 days'; paclitaxel 'median of 11 days'; carboplatin median nadir 'day 21' (single agent); cisplatin days 18-23; cyclophosphamide weeks 1-2. Gemcitabine, irinotecan, oxaliplatin, capecitabine: NO SOURCE for nadir day. Generic (not drug-specific): Macmillan 'Your resistance to infection is usually lowest 7 to 14 days after chemotherapy'; ESMO FN 2016 'Most standard-dose ChT regimens are associated with 6–8 days of neutropaenia'. Checked v1.2: DailyMed labels for gemcitabine, irinotecan, oxaliplatin and capecitabine and the CRUK drug pages state no nadir day, so drug-specific nadir stays NO SOURCE.",
+   "meaningful_change": "CTCAE v6 Neutrophil count decreased: G1 '<1500 - 1000/mm3; <1.5 - 1.0 x 10^9/L'; G2 '<1000 - 500/mm3; <1.0 - 0.5 x 10^9/L'; G3 '<500 - 100/mm3; <0.5 - 0.1 x 10^9/L'; G4 '<100/mm3; <0.1 x 10^9/L'. CTCAE v6 Febrile neutropenia G3: 'ANC <1000/mm3 with a single temperature of >38.3 degrees C (101 degrees F) or a sustained temperature of >=38 degrees C (100.4 degrees F) for more than one hour'.",
+   "pre_cycle_check": "Varies by protocol. Docetaxel: 'Do not administer ... to patients with neutrophil counts < 1500 cells/mm3'. Paclitaxel: not re-treat 'until neutrophils recover to a level > 1500 cells/mm3'. Irinotecan: 'granulocyte count has recovered to ≥1500/mm3'. Carboplatin: 'neutrophil count is at least 2,000'. Cyclophosphamide: 'should not be administered to patients with neutrophils ≤1,500/mm3 and platelets < 50,000/mm3'. Gemcitabine/capecitabine: CBC (with differential) before each dose/cycle — numeric threshold in Table not extracted: NO SOURCE.",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=170",
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=6",
+    "https://www.nice.org.uk/guidance/cg151/chapter/Recommendations",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6417655-9448-4886-ba03-f57f36bcbd14",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00634b2b-4e48-4178-8877-28582af894ad",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b34cbf2-66f9-48a4-b41f-deb84ba8e8c4",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e4be6cbf-72b9-4f7f-9b1b-459b2d35961a",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48aa7ef3-9f44-2a08-e054-00144ff88e88",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76aea034-6d58-4390-a164-36aa09c1f101",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5bad5bfc-12c0-46a2-8355-1028f108ecbf",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e518dfc6-7e93-4fee-a66c-51e1ab71c056",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73ae04d8-38f9-4d3d-b0c2-71d22af1fc86",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=56441153-a1e5-4fdc-96d6-f21baa6b5fbe",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://doi.org/10.1093/annonc/mdw325"
+   ]
+  },
+  {
+   "id": "platelets",
+   "why": "Low platelets raise bleeding/bruising risk (Macmillan: nosebleeds, bleeding gums, blood in urine or stools, tiny red or purple spots).",
+   "drugs": [
+    "carboplatin",
+    "cisplatin",
+    "gemcitabine",
+    "oxaliplatin",
+    "irinotecan",
+    "fluorouracil",
+    "cyclophosphamide",
+    "docetaxel",
+    "paclitaxel (<100,000 in 20%)"
+   ],
+   "pattern": "Carboplatin median nadir day 21; cisplatin days 18-23, recovery by day 39; cyclophosphamide thrombocyte nadir weeks 1-2.",
+   "meaningful_change": "CTCAE v6 Thrombocytopenia (v5 'Platelet count decreased'): G1 '<LLN - 75,000/mm3; <LLN - 75.0 x 10^9/L'; G2 '<75,000 - 50,000/mm3; <75.0 - 50.0 x 10^9/L'; G3 '<50,000 - 10,000/mm3; <50.0 - 10.0 x 10^9/L; transfusion indicated'; G4 '<10,000/mm3; <10.0 x 10^9/L; life-threatening consequences; urgent intervention indicated'.",
+   "pre_cycle_check": "Varies by protocol. Carboplatin 'at least 100,000'; cisplatin '≥ 100,000/mm3'; paclitaxel '> 100,000 cells/mm3'; docetaxel 'Avoid retreating patients until platelets recover to a level > 100,000 cells/mm3'; irinotecan '≥100,000/mm3'; cyclophosphamide not if platelets '< 50,000/mm3' (with neutrophils ≤1,500).",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=8",
+    "https://dctd.cancer.gov/research/ctep-trials/trial-development/ctcae-v6.0.xlsx",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48aa7ef3-9f44-2a08-e054-00144ff88e88",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76aea034-6d58-4390-a164-36aa09c1f101",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e4be6cbf-72b9-4f7f-9b1b-459b2d35961a",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6417655-9448-4886-ba03-f57f36bcbd14",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e518dfc6-7e93-4fee-a66c-51e1ab71c056",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5bad5bfc-12c0-46a2-8355-1028f108ecbf"
+   ]
+  },
+  {
+   "id": "alt",
+   "why": "Liver injury marker; ICIs can cause immune-mediated hepatitis; docetaxel toxicity higher with abnormal LFTs.",
+   "drugs": [
+    "pembrolizumab",
+    "nivolumab",
+    "docetaxel",
+    "doxorubicin",
+    "gemcitabine (≥20%)",
+    "oxaliplatin (transaminases)"
+   ],
+   "pattern": "Capecitabine: post-baseline transaminase increases reported with hyperbilirubinemia. Rise across cycles: NO SOURCE.",
+   "meaningful_change": "CTCAE v6 Alanine aminotransferase increased: G1 '>ULN - 3.0 x ULN if baseline was normal or less than normal; 1.0 - 1.5 x baseline if baseline was >ULN'; G2 '>3.0 - 5.0 x ULN ...; >1.5 - 2.0 x baseline if baseline was >ULN'; G3 '>5.0 - 20.0 x ULN ...; >2.0 - 4.0 x baseline if baseline was >ULN up to 5 x ULN'; G4 '>20.0 x ULN ...; >4.0 x baseline if baseline was >ULN'.",
+   "pre_cycle_check": "Varies by protocol. Docetaxel: avoid if 'AST and/or ALT > 1.5 x ULN concomitant with alkaline phosphatase > 2.5 x ULN'; 'Measure bilirubin, AST or ALT, and alkaline phosphatase prior to each cycle'. Pembrolizumab/nivolumab: 'Evaluate liver enzymes, creatinine, and thyroid function at baseline and periodically'. Doxorubicin: 'Obtain liver tests including ALT, AST, alkaline phosphatase, and bilirubin prior to and during therapy.'",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=162",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6417655-9448-4886-ba03-f57f36bcbd14",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f570b9c4-6846-4de2-abfa-4d0a4ae4e394",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00634b2b-4e48-4178-8877-28582af894ad"
+   ]
+  },
+  {
+   "id": "ast",
+   "why": "As ALT.",
+   "drugs": [
+    "as ALT",
+    "paclitaxel (AST elevations 19%)"
+   ],
+   "pattern": "NO SOURCE",
+   "meaningful_change": "CTCAE v6 Aspartate aminotransferase increased: same grade cut-points as ALT (G1 >ULN-3.0xULN; G2 >3.0-5.0xULN; G3 >5.0-20.0xULN; G4 >20.0xULN, if baseline normal; baseline-multiple rules if baseline >ULN).",
+   "pre_cycle_check": "Varies by protocol. Same label statements as ALT (docetaxel, doxorubicin, ICIs).",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=163",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6417655-9448-4886-ba03-f57f36bcbd14",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e4be6cbf-72b9-4f7f-9b1b-459b2d35961a"
+   ]
+  },
+  {
+   "id": "bilirubin",
+   "why": "Liver/biliary function; several labels change dosing or restrict use by bilirubin.",
+   "drugs": [
+    "capecitabine (hyperbilirubinemia common)",
+    "irinotecan",
+    "doxorubicin",
+    "docetaxel",
+    "pembrolizumab",
+    "nivolumab"
+   ],
+   "pattern": "Capecitabine: 'median time to onset for grade 3 or 4 hyperbilirubinemia was 64 days'; total bilirubin median 8 µmol/L at baseline to 13 µmol/L during treatment.",
+   "meaningful_change": "CTCAE v6 Blood bilirubin increased: G1 '>ULN - 1.5 x ULN if baseline was normal or less than normal; 1.0 - 1.5 x baseline if baseline was >ULN'; G2 '>1.5 - 3.0 x ULN ...; >1.5 - 2.5 x baseline ...'; G3 '>3.0 - 10.0 x ULN ...; >2.5 - 10.0 x baseline ...'; G4 '>10.0 x ULN ...; >10.0 x baseline ...'.",
+   "pre_cycle_check": "Varies by protocol. Docetaxel: avoid 'if bilirubin > ULN'. Doxorubicin: reduce dose if 'serum total bilirubin levels greater than 1.2 mg/dL'; contraindicated if 'greater than 5 mg/dL'. Irinotecan: bilirubin '1.0 to 2.0 mg/dL' associated with greater likelihood of first-cycle grade 3-4 neutropenia. Capecitabine: grade 3-4 hyperbilirubinemia 'may resume treatment once the event is Grade 2 or less (< 3 x ULN)'.",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=164",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=56441153-a1e5-4fdc-96d6-f21baa6b5fbe",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6417655-9448-4886-ba03-f57f36bcbd14",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00634b2b-4e48-4178-8877-28582af894ad",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e518dfc6-7e93-4fee-a66c-51e1ab71c056"
+   ]
+  },
+  {
+   "id": "alp",
+   "why": "Liver/bone marker; docetaxel eligibility combines transaminases with ALP.",
+   "drugs": [
+    "docetaxel",
+    "gemcitabine (≥20%)",
+    "oxaliplatin",
+    "paclitaxel (22%)"
+   ],
+   "pattern": "NO SOURCE",
+   "meaningful_change": "CTCAE v6 Alkaline phosphatase increased: G1 '>Baseline and ULN'; G2-G4: '-' (no higher grades defined in v6).",
+   "pre_cycle_check": "Varies by protocol. Docetaxel: avoid if AST/ALT >1.5×ULN 'concomitant with alkaline phosphatase > 2.5 x ULN'; measure ALP prior to each cycle.",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=162",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6417655-9448-4886-ba03-f57f36bcbd14",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73ae04d8-38f9-4d3d-b0c2-71d22af1fc86"
+   ]
+  },
+  {
+   "id": "creatinine",
+   "why": "Kidney function; cisplatin nephrotoxicity is dose-limiting; carboplatin dosing uses renal function.",
+   "drugs": [
+    "cisplatin",
+    "carboplatin",
+    "oxaliplatin (renal impairment dosing)",
+    "pembrolizumab/nivolumab (immune-mediated nephritis; creatinine monitoring)",
+    "gemcitabine (HUS: increased creatinine)"
+   ],
+   "pattern": "Cisplatin: renal toxicity 'first noted during the second week after a dose'; 'Dose-related and cumulative renal insufficiency ... is the major dose-limiting toxicity'.",
+   "meaningful_change": "CTCAE v6 Creatinine increased: G1 '>ULN - 1.5 x ULN'; G2 '>1.5 - 3.0 x baseline if baseline is below LLN; >1.5 - 3.0 x ULN'; G3 '>3.0 x baseline if baseline is below LLN; >3.0 - 6.0 x ULN'; G4 '>6.0 x ULN'.",
+   "pre_cycle_check": "Varies by protocol. Cisplatin: serum creatinine, BUN, creatinine clearance, magnesium, sodium, potassium and calcium 'should be measured prior to initiating therapy, and prior to each subsequent course'; 'Renal function must return to normal before another dose'. ICIs: creatinine at baseline and periodically.",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=166",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76aea034-6d58-4390-a164-36aa09c1f101",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48aa7ef3-9f44-2a08-e054-00144ff88e88",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f570b9c4-6846-4de2-abfa-4d0a4ae4e394"
+   ]
+  },
+  {
+   "id": "egfr_crcl",
+   "why": "Estimated kidney function; carboplatin dose formulae use renal function; oxaliplatin/cyclophosphamide labels cite CrCl bands.",
+   "drugs": [
+    "carboplatin",
+    "oxaliplatin",
+    "cyclophosphamide",
+    "cisplatin"
+   ],
+   "pattern": "See creatinine (cisplatin cumulative).",
+   "meaningful_change": "CTCAE v6 Chronic kidney disease: G1 'eGFR ... or CrCl <LLN - 60 ml/min/1.73 m2 or proteinuria 2+ present; urine protein/creatinine >0.5'; G2 'eGFR or CrCl <60 - 30'; G3 '<30 - 15'; G4 '<15 ml/min/1.73 m2; dialysis or renal transplant indicated'. CTCAE v6 Creatinine clearance decreased: G2 '26 - 49 ml/min'; G3 '10 - 25 ml/min'.",
+   "pre_cycle_check": "Varies by protocol. Oxaliplatin: 'Reduce the dose ... in patients with severe renal impairment (creatinine clearance less than 30 mL/min)'. Cyclophosphamide: monitor severe renal impairment 'CLcr =10 mL/min to 24 mL/min'. Carboplatin: 'Creatinine clearance has proven to be the most sensitive measure of kidney function'.",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=242",
+    "https://dctd.cancer.gov/research/ctep-trials/trial-development/ctcae-v6.0.xlsx",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e51a62ba-d163-4c57-835c-8c86cf097e40",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5bad5bfc-12c0-46a2-8355-1028f108ecbf",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48aa7ef3-9f44-2a08-e054-00144ff88e88"
+   ]
+  },
+  {
+   "id": "urea_bun",
+   "why": "Kidney function / hydration.",
+   "drugs": [
+    "cisplatin (BUN measured before each course)",
+    "carboplatin (abnormal BUN 14%)"
+   ],
+   "pattern": "Cisplatin: renal toxicity manifested by 'elevations in BUN and creatinine' from the second week after a dose.",
+   "meaningful_change": "NO SOURCE (no BUN/urea term found in CTCAE v6).",
+   "pre_cycle_check": "Varies by protocol. Cisplatin: BUN measured prior to each course (no numeric threshold).",
+   "sources": [
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76aea034-6d58-4390-a164-36aa09c1f101",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48aa7ef3-9f44-2a08-e054-00144ff88e88",
+    "https://dctd.cancer.gov/research/ctep-trials/trial-development/ctcae-v6.0.xlsx"
+   ]
+  },
+  {
+   "id": "sodium",
+   "why": "Electrolyte disturbance reported with cisplatin.",
+   "drugs": [
+    "cisplatin"
+   ],
+   "pattern": "Cisplatin: 'Hypomagnesemia, hypocalcemia, hyponatremia, hypokalemia, and hypophosphatemia have been reported ... probably related to renal tubular damage'.",
+   "meaningful_change": "CTCAE v6 Hyponatremia: G1 '<LLN - 130 mmol/L'; G2 '125 - <130 mmol/L and asymptomatic'; G3 '125 - <130 mmol/L symptomatic; 120 - <125 mmol/L regardless of symptoms'; G4 '<120 mmol/L; life-threatening consequences'.",
+   "pre_cycle_check": "Varies by protocol. Cisplatin: sodium measured prior to each course (no numeric threshold).",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=180",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76aea034-6d58-4390-a164-36aa09c1f101"
+   ]
+  },
+  {
+   "id": "potassium",
+   "why": "Electrolyte disturbance (cisplatin); tumour lysis monitoring (doxorubicin).",
+   "drugs": [
+    "cisplatin",
+    "doxorubicin"
+   ],
+   "pattern": "Doxorubicin: 'Evaluate blood uric acid levels, potassium, calcium, phosphate, and creatinine after initial treatment.'",
+   "meaningful_change": "CTCAE v6 Hypokalemia: G1 '<LLN - 3.0 mmol/L'; G2 'Symptomatic with <LLN - 3.0 mmol/L; intervention indicated'; G3 '<3.0 - 2.5 mmol/L; hospitalization indicated'; G4 '<2.5 mmol/L'. Hyperkalemia: G1 '>ULN - 5.5 mmol/L'; G2 '>5.5 - 6.0 mmol/L; intervention initiated'; G3 '>6.0 - 7.0 mmol/L; hospitalization indicated'; G4 '>7.0 mmol/L'.",
+   "pre_cycle_check": "Varies by protocol. Cisplatin: potassium measured prior to each course.",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=180",
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=177",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76aea034-6d58-4390-a164-36aa09c1f101",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00634b2b-4e48-4178-8877-28582af894ad"
+   ]
+  },
+  {
+   "id": "magnesium",
+   "why": "Cisplatin causes hypomagnesaemia; carboplatin less often.",
+   "drugs": [
+    "cisplatin",
+    "carboplatin (hypomagnesemia more frequent in cisplatin arms)"
+   ],
+   "pattern": "Cisplatin: renal tubular damage; 'Tetany has been reported in those patients with hypocalcemia and hypomagnesemia'. Rise/fall across cycles: NO SOURCE.",
+   "meaningful_change": "CTCAE v6 Hypomagnesemia: G1 '<LLN - 1.2 mg/dL; <LLN - 0.5 mmol/L'; G2 '<1.2 - 0.9 mg/dL; <0.5 - 0.4 mmol/L'; G3 '<0.9 - 0.7 mg/dL; <0.4 - 0.3 mmol/L'; G4 '<0.7 mg/dL; <0.3 mmol/L; life-threatening consequences'.",
+   "pre_cycle_check": "Varies by protocol. Cisplatin: magnesium measured prior to each course.",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=180",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76aea034-6d58-4390-a164-36aa09c1f101",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48aa7ef3-9f44-2a08-e054-00144ff88e88"
+   ]
+  },
+  {
+   "id": "calcium",
+   "why": "Cisplatin hypocalcaemia; doxorubicin tumour lysis monitoring.",
+   "drugs": [
+    "cisplatin",
+    "doxorubicin"
+   ],
+   "pattern": "See magnesium/potassium.",
+   "meaningful_change": "CTCAE v6 Hypocalcemia: G1 'Corrected serum calcium of <LLN - 8.0 mg/dL; <LLN - 2.0 mmol/L'; G2 '<8.0 - 7.0 mg/dL; <2.0 - 1.75 mmol/L; symptomatic'; G3 '<7.0 - 6.0 mg/dL; <1.75 - 1.5 mmol/L; hospitalization indicated'; G4 '<6.0 mg/dL; <1.5 mmol/L'. Hypercalcemia: G1 '>ULN - 11.5 mg/dL; >ULN - 2.9 mmol/L'; G2 '>11.5 - 12.5 mg/dL; >2.9 - 3.1 mmol/L; symptomatic'; G3 '>12.5 - 13.5 mg/dL; >3.1 - 3.4 mmol/L; hospitalization indicated'; G4 '>13.5 mg/dL; >3.4 mmol/L'.",
+   "pre_cycle_check": "Varies by protocol. Cisplatin: calcium measured prior to each course.",
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=179",
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=176",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76aea034-6d58-4390-a164-36aa09c1f101",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00634b2b-4e48-4178-8877-28582af894ad"
+   ]
+  }
+ ],
+ "patterns": [
+  {
+   "type": "fever_or_low_temp_on_sact",
+   "detect": "Any temperature entry ≥37.5 °C (CRUK; Macmillan says 'over 37.5°C') or <36.0 °C (CRUK and Macmillan), OR 'feel generally unwell' = yes, in a user flagged as currently on chemotherapy. Fire immediately; do not wait for a trend. The 'how long after the last dose' window is NO SOURCE (configurable).",
+   "patient_sentence": "You logged a temperature of {value} °C, {days} days after your last treatment. Macmillan and Cancer Research UK advise calling your 24-hour chemotherapy advice line straight away when temperature is over 37.5 °C or below 36 °C, or if you feel unwell.",
+   "avoid": [
+    "You have an infection",
+    "You have neutropenic sepsis",
+    "Your counts are low",
+    "This is probably nothing",
+    "Take paracetamol and recheck",
+    "Any wording implying the app has assessed the cause"
+   ],
+   "sources": [
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://www.macmillan.org.uk/cancer-information-and-support/impacts-of-cancer/infection",
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects"
+   ]
+  },
+  {
+   "type": "call_now_item",
+   "detect": "Any answer that meets a symptom's call_now rule (symptoms[].call_now), e.g. chest pain = yes, sudden breathlessness, confusion, no urine in a day.",
+   "patient_sentence": "You logged {symptom}. {source} advises {source_action} (for example: contact your 24-hour line straight away, or call 999 / go to A&E). Please do this now.",
+   "avoid": [
+    "You are seriously ill",
+    "This is a side effect of {drug}",
+    "You have a blood clot / sepsis"
+   ],
+   "sources": [
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects"
+   ]
+  },
+  {
+   "type": "multiple_moderate_items",
+   "detect": "NO SOURCE. The only source for escalating two or more moderate items was the UKONS tool, which can't be reproduced, so this rule is dropped until a clinician signs it off.",
+   "patient_sentence": "NO SOURCE (not shown to patients until clinician sign-off).",
+   "avoid": [
+    "Your symptoms are getting dangerous",
+    "You are deteriorating"
+   ],
+   "sources": [
+    "NO SOURCE"
+   ]
+  },
+  {
+   "type": "contact_team_item",
+   "detect": "An answer that meets a symptom's contact_today rule (symptoms[].contact_today).",
+   "patient_sentence": "You logged {symptom}. {source} advises telling your doctor or nurse about this. Call sooner if it gets worse or if any 'call now' sign appears.",
+   "avoid": [
+    "This is mild",
+    "No need to worry"
+   ],
+   "sources": [
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects"
+   ]
+  },
+  {
+   "type": "first_time_symptom",
+   "detect": "A symptom scored above the lowest plain-scale option for the first time since treatment started.",
+   "patient_sentence": "This is the first time you've logged {symptom} since starting treatment. Cancer Research UK advises contacting your team about side effects that are troubling you.",
+   "avoid": [
+    "This is caused by your chemo",
+    "This is expected",
+    "This is a new complication"
+   ],
+   "sources": [
+    "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/side-effects",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy"
+   ]
+  },
+  {
+   "type": "worsening_vs_previous",
+   "detect": "The plain-scale level for the same symptom is higher than in the previous report. Purely descriptive; the method is app-defined (NO SOURCE).",
+   "patient_sentence": "Your {symptom} rating went from '{prev}' to '{now}' since your last check-in.",
+   "avoid": [
+    "Your condition is worsening",
+    "Treatment isn't working"
+   ],
+   "sources": [
+    "NO SOURCE"
+   ]
+  },
+  {
+   "type": "symptom_peak_day_per_cycle",
+   "detect": "Within each cycle (day 1 = treatment day entered by user), find the cycle day with the highest response index per symptom; compare across cycles. Purely descriptive; no threshold is sourced.",
+   "patient_sentence": "In your last {k} cycles, your {symptom} was usually at its highest around day {d} after treatment.",
+   "avoid": [
+    "This is your nadir",
+    "Your blood counts are lowest on day {d}",
+    "You will feel like this every cycle"
+   ],
+   "sources": [
+    "NO SOURCE"
+   ]
+  },
+  {
+   "type": "build_up_across_cycles",
+   "detect": "For a symptom, the worst response index per cycle rises across ≥2 consecutive cycles. Prioritise symptoms labels describe as cumulative/progressive: neuropathy (carboplatin 'cumulative neurotoxicity'; oxaliplatin: 80% of grade 3 persistent neuropathy 'progressed from prior grade 1 or 2'), cisplatin ototoxicity ('cumulative'), docetaxel fluid retention (cumulative dose), fatigue (Macmillan 'often worse towards the end of treatment'). The number of cycles (≥2) is app-defined: NO SOURCE.",
+   "patient_sentence": "Your worst {symptom} rating has gone up in each of your last {k} cycles. Your care team asks to know about changes like this, so it's worth raising before your next treatment.",
+   "avoid": [
+    "Nerve damage is permanent",
+    "You need a dose reduction",
+    "Your treatment should be stopped"
+   ],
+   "sources": [
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48aa7ef3-9f44-2a08-e054-00144ff88e88",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e51a62ba-d163-4c57-835c-8c86cf097e40",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76aea034-6d58-4390-a164-36aa09c1f101",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6417655-9448-4886-ba03-f57f36bcbd14",
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy"
+   ]
+  },
+  {
+   "type": "not_recovered_before_next_cycle",
+   "detect": "On the day before the next scheduled treatment, a symptom still scores above its pre-treatment baseline (or irinotecan: diarrhoea not resolved). Irinotecan label requires 'treatment-related diarrhea is fully resolved' before a new cycle; paclitaxel/docetaxel/carboplatin labels require count recovery before re-treatment.",
+   "patient_sentence": "Your {symptom} hasn't returned to how it was before treatment, and your next treatment is on {date}. Your team will want to know this before they give the next dose.",
+   "avoid": [
+    "Your next cycle will be delayed",
+    "You aren't fit for treatment"
+   ],
+   "sources": [
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e518dfc6-7e93-4fee-a66c-51e1ab71c056",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e4be6cbf-72b9-4f7f-9b1b-459b2d35961a",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6417655-9448-4886-ba03-f57f36bcbd14",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48aa7ef3-9f44-2a08-e054-00144ff88e88"
+   ]
+  },
+  {
+   "type": "lab_grade_crossing",
+   "detect": "A user-entered lab value (with the lab's own LLN/ULN entered) falls in a higher CTCAE v6 grade band than the previous value, using the CTCAE grade definitions in labs[].meaningful_change.",
+   "patient_sentence": "Your {lab} result of {value} {unit} falls in a different band of the NCI grading scale (CTCAE v6) than your previous result. Your oncology team interprets these results — please ask them about it.",
+   "avoid": [
+    "Your liver/kidneys are damaged",
+    "Grade 3 means severe danger",
+    "You can't have chemo"
+   ],
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/trial-development/ctcae-v6.0.xlsx",
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf"
+   ]
+  },
+  {
+   "type": "lab_rising_cycle_over_cycle",
+   "detect": "Pre-cycle value of creatinine, bilirubin, ALT or AST higher than the previous pre-cycle value for ≥2 consecutive cycles (direction-only; number of cycles app-defined: NO SOURCE). Label context: cisplatin 'cumulative renal insufficiency'; capecitabine grade 3-4 hyperbilirubinemia median onset 64 days.",
+   "patient_sentence": "Your {lab} has been higher at each of your last {k} pre-treatment checks. You may want to ask your team what this trend means for you.",
+   "avoid": [
+    "Your kidneys are failing",
+    "You have liver damage"
+   ],
+   "sources": [
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76aea034-6d58-4390-a164-36aa09c1f101",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=56441153-a1e5-4fdc-96d6-f21baa6b5fbe"
+   ]
+  },
+  {
+   "type": "lab_below_label_pre_cycle_value",
+   "detect": "Pre-cycle ANC or platelet value below a number quoted in the user's drug label (e.g. docetaxel ANC <1500/mm3; paclitaxel/irinotecan/carboplatin/cisplatin platelets <100,000/mm3). Display only as label text; protocols vary.",
+   "patient_sentence": "The {drug} prescribing information mentions a {lab} level of {threshold} before treatment. Your team uses their own protocol to decide on treatment, so please check with them.",
+   "avoid": [
+    "Your chemo will be cancelled",
+    "You are too weak for treatment"
+   ],
+   "sources": [
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6417655-9448-4886-ba03-f57f36bcbd14",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e4be6cbf-72b9-4f7f-9b1b-459b2d35961a",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e518dfc6-7e93-4fee-a66c-51e1ab71c056",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48aa7ef3-9f44-2a08-e054-00144ff88e88",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76aea034-6d58-4390-a164-36aa09c1f101"
+   ]
+  },
+  {
+   "type": "ici_any_time_flag",
+   "detect": "User on pembrolizumab or nivolumab (current or past) reports new diarrhoea, fatigue, rash, cough or breathlessness at any time, including after treatment has ended. Labels: immune-mediated adverse reactions 'can occur at any time' including after discontinuation.",
+   "patient_sentence": "The {drug} prescribing information says immune-related side effects can happen at any time, including after treatment ends. Please tell your team about the {symptom} you logged.",
+   "avoid": [
+    "You have colitis/pneumonitis/hepatitis",
+    "This is an immune reaction"
+   ],
+   "sources": [
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f570b9c4-6846-4de2-abfa-4d0a4ae4e394"
+   ]
+  },
+  {
+   "type": "masked_fever_caution",
+   "detect": "Temperature entry within a user-entered window after paracetamol/steroid dose, or dehydration indicators (low urine output). How long after paracetamol a reading can be masked: NO SOURCE (no allowed source gives a duration). The NHS only gives the dosing interval ('leave at least 4 hours between doses'), which is not a masking time; the window is app-defined and configurable.",
+   "patient_sentence": "You took {medicine} recently. Macmillan notes paracetamol can lower your temperature and hide an infection. If you feel unwell, call your 24-hour advice line even if your temperature is normal.",
+   "avoid": [
+    "Your temperature is fine",
+    "You're safe"
+   ],
+   "sources": [
+    "https://www.macmillan.org.uk/cancer-information-and-support/treatment/types-of-treatment/chemotherapy/side-effects-of-chemotherapy",
+    "https://www.nhs.uk/medicines/paracetamol-for-adults/how-and-when-to-take-paracetamol-for-adults/"
+   ]
+  },
+  {
+   "type": "weight_loss_vs_baseline",
+   "detect": "Current weight vs baseline weight crosses a CTCAE v6 Weight loss band (5%, 10%, 20% from baseline).",
+   "patient_sentence": "Your weight is {pct}% lower than when you started. Your care team may want to know — mention it at your next contact.",
+   "avoid": [
+    "You are malnourished",
+    "You need a feeding tube"
+   ],
+   "sources": [
+    "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf#page=173"
+   ]
+  }
+ ]
+}

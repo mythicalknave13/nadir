@@ -6,7 +6,7 @@ import type { SymptomEntry } from './rules';
 
 export interface StoredReport { id: string; addedAt: string; collectedOn: string; fileName: string; rows: LabRow[]; confirmed: boolean }
 export interface CheckIn extends SymptomEntry { date: string; at: string; note?: string }
-export interface Settings { lang: 'en' | 'ml' | 'hi'; role: 'patient' | 'caregiver'; circleCode?: string; patientName?: string; seenIntro?: boolean }
+export interface Settings { lang: 'en' | 'ml' | 'hi'; role: 'patient' | 'caregiver'; circleCode?: string; patientName?: string; seenIntro?: boolean; teamName?: string; teamPhone?: string }
 
 let dbp: Promise<IDBPDatabase> | null = null;
 /** Judge mode (?judge) uses its own database so it never touches a real user's data. */

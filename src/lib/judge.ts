@@ -13,9 +13,9 @@ export async function seedJudge(force = false) {
   if (force) await wipeAll();
   const today = new Date();
   const tpl = TEMPLATES.find(t => t.id === '21day')!;
-  const plan: TreatmentPlan = { ...tpl.plan, startDate: toISO(addDays(today, -(21 + 11))), drugs: ['Carboplatin'], confirmedWithTeam: true };
+  const plan: TreatmentPlan = { ...tpl.plan, startDate: toISO(addDays(today, -(21 + 11))), drugs: ['Carboplatin', 'Paclitaxel'], confirmedWithTeam: true };
   await savePlan(plan);
-  await saveSettings({ ...(await getSettings()), lang: 'en', role: 'patient', patientName: JUDGE_PATIENT, seenIntro: true });
+  await saveSettings({ ...(await getSettings()), lang: 'en', role: 'patient', patientName: JUDGE_PATIENT, seenIntro: true, teamName: 'Oncology day care (demo)', teamPhone: '+91 00000 00000' });
 
   // Read the sample report with the same on-device pipeline (no AI needed for this layout).
   const buf = await (await fetch('/samples/sample-kochi-nadir-day10.pdf')).arrayBuffer();
@@ -40,12 +40,23 @@ export async function seedJudge(force = false) {
       `Total Leucocyte Count (TLC)   ${tlc}${f(tlc, 4000, 11000)}   cells/cumm   4000 - 11000`,
       `Absolute Neutrophil Count   ${anc}${f(anc, 2000, 7000)}   cells/cumm   2000 - 7000`,
       `Platelet Count   ${plt}${f(plt, 1.5, 4.1)}   Lakhs/cumm   1.5 - 4.1`,
+      // liver test before each cycle (fictional): ALT rises into a higher NCI band before cycle 2
+      ...(d === 1 ? [`SGPT (ALT)   ${c === 1 ? 22 : 49}${c === 1 ? '' : ' H'}   U/L   0 - 40`, `Serum Creatinine   0.8   mg/dL   0.6 - 1.1`] : []),
     ];
     await saveReport({ id: `judge-c${c}d${d}`, addedAt: new Date().toISOString(), collectedOn: toISO(day(c, d)), fileName: `periyar-cycle${c}-day${d}.pdf (demo)`, rows: parseReport(lines).rows, confirmed: true });
   }
   const at = (dt: Date, h = 9) => new Date(dt.getFullYear(), dt.getMonth(), dt.getDate(), h).toISOString();
-  for (const [c, d, extra] of [[1, 7, { mouthSoresCantEat: true }], [1, 8, { mouthSoresCantEat: true }], [1, 11, { tempC: 37.6 }], [2, 7, { mouthSoresCantEat: true }]] as const) {
-    await saveCheckin({ date: toISO(day(c, d)), at: at(day(c, d)), ...extra });
-  }
-  await saveCheckin({ date: toISO(today), at: new Date().toISOString(), tempC: 38.4, chills: true, note: 'Judge demo check-in' });
+  // Daily check-ins over both cycles (fictional), answered with the everyday questions.
+  type R = Record<string, number>;
+  const log: [number, number, R, { tempC?: number; weightKg?: number }?][] = [
+    [1, 1, { fatigue: 0, nausea: 0, numbness_tingling: 0, mouth_sores: 0 }, { weightKg: 62.0 }],
+    [1, 2, { fatigue: 1, nausea: 2, vomiting: 1 }], [1, 3, { fatigue: 2, nausea: 1 }], [1, 4, { fatigue: 2, nausea: 0, muscle_pain: 2 }],
+    [1, 5, { fatigue: 1, muscle_pain: 1 }], [1, 7, { mouth_sores: 2, fatigue: 1 }], [1, 8, { mouth_sores: 2 }], [1, 9, { mouth_sores: 1, numbness_tingling: 1 }],
+    [1, 11, { fatigue: 1 }, { tempC: 37.6 }], [1, 15, { fatigue: 0, mouth_sores: 0, numbness_tingling: 1 }], [1, 19, { fatigue: 0, numbness_tingling: 1 }],
+    [2, 1, { fatigue: 0, nausea: 0, mouth_sores: 0, numbness_tingling: 1 }, { weightKg: 60.6 }],
+    [2, 2, { fatigue: 2, nausea: 2, vomiting: 1 }], [2, 3, { fatigue: 2, nausea: 1, muscle_pain: 2 }], [2, 4, { fatigue: 2, muscle_pain: 1 }],
+    [2, 6, { fatigue: 1, numbness_tingling: 2 }], [2, 7, { mouth_sores: 2 }], [2, 8, { mouth_sores: 2, numbness_tingling: 2 }], [2, 10, { fatigue: 1, mouth_sores: 1 }, { weightKg: 59.2 }],
+  ];
+  for (const [c, d, ratings, extra] of log) await saveCheckin({ date: toISO(day(c, d)), at: at(day(c, d)), ratings, ...(extra ?? {}) });
+  await saveCheckin({ date: toISO(today), at: new Date().toISOString(), tempC: 38.4, chills: true, ratings: { fatigue: 2, nausea: 0, mouth_sores: 1, numbness_tingling: 2 }, weightKg: 58.6, note: 'Judge demo check-in' });
 }

@@ -5,8 +5,13 @@ import { saveCheckin, getAcks, saveAcks, type CheckIn, type Settings, type Store
 import { BY_ID, type Panel } from '../lib/dictionary';
 import { PANEL_LABEL } from '../lib/drugs';
 import { sendCircleAlert } from '../lib/circle';
-import { WarningCard, fmtDate } from './common';
+import { RoutePill, WarningCard, fmtDate } from './common';
+import { findTemperature, matchWords, parseModel, SYMPTOM_SCHEMA, SYMPTOM_SYSTEM, type SymptomKey } from '../lib/describe';
+import { redact } from '../lib/redact';
+import { runHybrid, type RouteEntry } from '../lib/hybrid';
+import { SYMPTOM_LABEL } from '../lib/symptoms';
 import { SYMPTOMS } from '../lib/symptoms';
+import { questionsFor, type SymptomDef } from '../lib/symptomSpec';
 import { howItsGoing } from '../lib/patterns';
 import { useEffect } from 'react';
 
@@ -31,15 +36,19 @@ export function Today({ plan, ci, reports, checkins, settings, onChange, goRepor
   const latestCheck = todays[0];
   const [temp, setTemp] = useState<string>('');
   const [sym, setSym] = useState<SymptomEntry>({});
+  const [ratings, setRatings] = useState<Record<string, number>>({});
+  const [extras, setExtras] = useState<Record<string, boolean>>({});
+  const [weight, setWeight] = useState('');
+  const qs = useMemo(() => questionsFor(plan.drugs), [plan.drugs]);
   const [acks, setAcks] = useState<Record<string, string>>({});
   useEffect(() => { getAcks().then(setAcks); }, []);
 
   const recentFever = checkins.some(c => (c.tempC ?? 0) >= RULES_CONFIG.feverC && Date.now() - new Date(c.at).getTime() < 48 * 3600e3);
   const latestReport = reports.find(r => r.confirmed);
   const warnings: Warning[] = useMemo(() => sortWarnings([
-    ...(latestCheck ? symptomWarnings(latestCheck, ci) : ci?.inNadir ? symptomWarnings({}, ci) : []),
+    ...(latestCheck ? symptomWarnings(latestCheck, ci, plan.drugs) : ci?.inNadir ? symptomWarnings({}, ci) : []),
     ...(latestReport ? labWarnings(latestReport.rows, { recentFever, ci }) : []),
-  ]), [latestCheck, latestReport, ci, recentFever]);
+  ]), [latestCheck, latestReport, ci, recentFever, plan.drugs]);
   const gaps = testGaps(plan.drugs, panelsInCycle(reports, plan, ci)).filter(g => acks[`gap_${g.panel}`] !== `${ci?.cycle}`);
   const labs = upcomingLabs(plan, new Date(), 14);
   const overview = useMemo(() => howItsGoing(plan, reports, checkins), [plan, reports, checkins]);
@@ -47,11 +56,15 @@ export function Today({ plan, ci, reports, checkins, settings, onChange, goRepor
 
   const submit = async () => {
     const t = temp ? Number(temp.replace(',', '.')) : undefined;
-    const entry: CheckIn = { ...sym, tempC: t !== undefined && !Number.isNaN(t) ? (t > 50 ? (t - 32) * 5 / 9 : t) : undefined, date: todayISO, at: new Date().toISOString() };
+    const wkg = weight ? Number(weight.replace(',', '.')) : undefined;
+    const answered = Object.fromEntries(Object.entries(ratings).filter(([, v]) => v !== undefined));
+    const entry: CheckIn = { ...sym, ratings: answered, extras: Object.fromEntries(Object.entries(extras).filter(([, v]) => v)),
+      weightKg: wkg && wkg > 20 && wkg < 250 ? wkg : undefined,
+      tempC: t !== undefined && !Number.isNaN(t) ? (t > 50 ? (t - 32) * 5 / 9 : t) : undefined, date: todayISO, at: new Date().toISOString() };
     await saveCheckin(entry);
-    const urgent = symptomWarnings(entry, ci).filter(w => w.level === 'call_now');
+    const urgent = symptomWarnings(entry, ci, plan.drugs).filter(w => w.level === 'call_now');
     if (urgent.length && settings.circleCode) sendCircleAlert(settings.circleCode, 'call_now', urgent[0].title).catch(() => {});
-    setTemp(''); setSym({}); onChange();
+    setTemp(''); setSym({}); setRatings({}); setExtras({}); setWeight(''); onChange();
   };
 
   return (
@@ -88,9 +101,22 @@ export function Today({ plan, ci, reports, checkins, settings, onChange, goRepor
           <input inputMode="decimal" placeholder="37.0" value={temp} onChange={e => setTemp(e.target.value)} aria-label="Temperature" />
           <span className="muted">°C (or °F)</span>
         </div>
-        <p className="muted" style={{ marginBottom: 8 }}>Anything new? Tap all that apply.</p>
+        <h3 className="q-section">How are you feeling today?</h3>
+        {qs.core.map(q => <Question key={q.id} q={q} value={ratings[q.id]} extras={extras} onValue={v => setRatings({ ...ratings, [q.id]: v })} onExtra={(id, v) => setExtras({ ...extras, [id]: v })} />)}
+        {qs.drug.length > 0 && <>
+          <h3 className="q-section">For your medicines <span className="muted">({plan.drugs.join(', ')})</span></h3>
+          {qs.drug.map(q => <Question key={q.id} q={q} value={ratings[q.id]} extras={extras} onValue={v => setRatings({ ...ratings, [q.id]: v })} onExtra={(id, v) => setExtras({ ...extras, [id]: v })} />)}
+        </>}
+        <details className="more-q">
+          <summary>More questions (appetite, sleep, mood, weight)</summary>
+          {qs.more.map(q => <Question key={q.id} q={q} value={ratings[q.id]} extras={extras} onValue={v => setRatings({ ...ratings, [q.id]: v })} onExtra={(id, v) => setExtras({ ...extras, [id]: v })} />)}
+          <label className="q-row"><span className="q-text">Weight today (kg)</span>
+            <input className="q-num" inputMode="decimal" placeholder="e.g. 62.5" value={weight} onChange={e => setWeight(e.target.value)} /></label>
+        </details>
+        <Describe onFound={(keys, t) => { setSym(s => ({ ...s, ...Object.fromEntries(keys.map(k => [k, true])) })); if (t !== undefined && !temp) setTemp(String(t)); }} />
+        <h3 className="q-section">Warning signs <span className="muted">tap any that apply</span></h3>
         <div className="chips">
-          {SYMPTOMS.map(s => <button key={s.key} className={`chip ${sym[s.key] ? 'on' : ''}`} onClick={() => setSym({ ...sym, [s.key]: !sym[s.key] })}>{s.label}</button>)}
+          {SYMPTOMS.map(s => <button key={s.key} className={`chip ${sym[s.key] ? 'on' : ''}`} aria-pressed={!!sym[s.key]} onClick={() => setSym({ ...sym, [s.key]: !sym[s.key] })}>{s.label}</button>)}
         </div>
         <div className="row" style={{ marginTop: 14 }}><button className="btn" onClick={submit}>Save check-in</button></div>
       </div>
@@ -121,6 +147,21 @@ export function Today({ plan, ci, reports, checkins, settings, onChange, goRepor
   );
 }
 
+/** One everyday question: a row of plain answers, the full wording of the chosen one, and any yes/no follow-ups. */
+function Question({ q, value, extras, onValue, onExtra }: { q: SymptomDef; value?: number; extras: Record<string, boolean>; onValue: (v: number) => void; onExtra: (id: string, v: boolean) => void }) {
+  const shown = (q.extras ?? []).filter(x => (value ?? 0) >= (x.showFrom ?? 1));
+  return (
+    <div className="q-row" role="group" aria-label={q.question}>
+      <span className="q-text">{q.question}</span>
+      <div className="segmented q-seg">
+        {q.short.map((label, i) => <button key={i} className={value === i ? 'on' : ''} aria-pressed={value === i} title={q.options[i]} onClick={() => onValue(i)}>{label}</button>)}
+      </div>
+      {value !== undefined && value > 0 && <span className="q-desc">{q.options[value]}</span>}
+      {shown.length > 0 && <div className="chips q-extras">{shown.map(x => <button key={x.id} className={`chip ${extras[x.id] ? 'on' : ''}`} aria-pressed={!!extras[x.id]} onClick={() => onExtra(x.id, !extras[x.id])}>{x.label}</button>)}</div>}
+    </div>
+  );
+}
+
 /** Calmer grouping: everything that can wait for the next visit sits in one card, closed by default. */
 function LaterList({ items }: { items: Warning[] }) {
   if (!items.length) return null;
@@ -131,5 +172,44 @@ function LaterList({ items }: { items: Warning[] }) {
       </summary>
       <div style={{ marginTop: 8 }}>{items.map(w => <WarningCard key={w.id} w={w} />)}</div>
     </details>
+  );
+}
+
+/** Say it in your own words: the AI (or fixed word matching) only ticks warning-sign chips for the person to check. */
+function Describe({ onFound }: { onFound: (keys: SymptomKey[], tempC?: number) => void }) {
+  const [text, setText] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [found, setFound] = useState<{ keys: SymptomKey[]; tempC?: number; question?: string; how: string; entry?: RouteEntry } | null>(null);
+  const run = async () => {
+    if (!text.trim()) return;
+    setBusy(true);
+    const words = matchWords(text);
+    const tempC = findTemperature(text);
+    let ai: SymptomKey[] = [], question: string | undefined, entry: RouteEntry | undefined, how = 'Picked out on this device by fixed word matching (AI not available right now).';
+    try {
+      const r = redact(text);
+      const res = await runHybrid('symptoms', r.text, { lang: 'en', json: true, schema: SYMPTOM_SCHEMA, system: SYMPTOM_SYSTEM, redactions: r.removed.reduce((n, x) => n + x.count, 0) });
+      entry = res.entry;
+      ({ symptoms: ai, question } = parseModel(res.text));
+      how = 'Understood by AI, plus a fixed word check so clear warning words are never missed.';
+    } catch { /* blocked or unavailable: the fixed word matching still runs */ }
+    const keys = [...new Set([...ai, ...words])];
+    onFound(keys, tempC);
+    setFound({ keys, tempC, question, how, entry });
+    setBusy(false);
+  };
+  return (
+    <div className="describe">
+      <h3 className="q-section">In your own words <span className="muted">optional</span></h3>
+      <textarea aria-label="Describe how you or they are feeling" rows={3} placeholder="For example: shaky since the afternoon, mouth is sore, only ate a little rice" value={text} onChange={e => { setText(e.target.value); setFound(null); }} />
+      <div className="row"><button className="btn small secondary" disabled={busy || !text.trim()} onClick={run}>{busy ? 'Reading…' : 'Pick out symptoms'}</button>{found?.entry && <RoutePill entry={found.entry} />}</div>
+      {found && <div className="describe-out" role="status">
+        {found.keys.length || found.tempC !== undefined
+          ? <p><b>Ticked below for you to check:</b> {[...found.keys.map(k => SYMPTOM_LABEL[k]), ...(found.tempC !== undefined ? [`temperature ${found.tempC} °C`] : [])].join(', ')}.</p>
+          : <p>No warning signs picked out. Tap any below that apply.</p>}
+        {found.question && <p className="describe-q">{found.question}</p>}
+        <p className="muted">{found.how} What to do next comes from fixed clinical rules, not AI.</p>
+      </div>}
+    </div>
   );
 }

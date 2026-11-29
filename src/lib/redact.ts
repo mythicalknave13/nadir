@@ -26,6 +26,22 @@ const INLINE: { kind: string; re: RegExp }[] = [
   { kind: 'id', re: /\b(?:UHID|MRN)[:\s#-]*[A-Z0-9-]{4,}\b/gi },
 ];
 
+const TITLES = /^(?:mr|mrs|ms|miss|master|baby|smt|shri|sri|dr)\.?\s+/i;
+/** The patient name printed on a report, read on this device only (never sent anywhere). Used to catch someone else's report. */
+export function nameOnReport(text: string): string | undefined {
+  const m = /^\s*(?:patient'?s?\s*name|pt\.?\s*name|name\s*of\s*patient|name|patient)\s*[:\-–]\s*(.+)$/im.exec(text);
+  const raw = m?.[1].split(/\s{2,}|\t|\b(?:age|sex|gender|uhid|mrn|mobile|dob)\b/i)[0].trim();
+  const name = raw?.replace(TITLES, '').replace(/[^A-Za-z .'-]/g, '').trim();
+  return name && name.length >= 3 ? name : undefined;
+}
+
+/** Same person? Every word of the shorter name appears in the longer one (ignores titles, case and order). */
+export function sameName(a: string, b: string): boolean {
+  const words = (s: string) => s.replace(TITLES, '').toLowerCase().split(/[\s.]+/).filter(w => w.length > 1);
+  const [x, y] = [words(a), words(b)].sort((p, q) => p.length - q.length);
+  return x.length > 0 && x.every(w => y.includes(w));
+}
+
 export function redact(input: string): RedactionResult {
   const counts = new Map<string, number>();
   const bump = (k: string) => counts.set(k, (counts.get(k) ?? 0) + 1);

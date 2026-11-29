@@ -11,6 +11,8 @@ export function Setup({ settings, onSettings, onDone }: { settings: Settings; on
   const [drugs, setDrugs] = useState<string[]>([]);
   const [confirmed, setConfirmed] = useState(false);
   const [joinCode, setJoinCode] = useState('');
+  const [teamName, setTeamName] = useState(settings.teamName ?? '');
+  const [teamPhone, setTeamPhone] = useState(settings.teamPhone ?? '');
   const tpl = TEMPLATES.find(t => t.id === templateId)!;
 
   const finish = async () => {
@@ -43,7 +45,7 @@ export function Setup({ settings, onSettings, onDone }: { settings: Settings; on
 
   if (step === 1) return (
     <div className="card">
-      <p className="muted">Step 1 of 2</p>
+      <p className="muted">Step 1 of 3</p>
       <h2>Your treatment calendar</h2>
       <p className="muted">Use what your oncology team told you. You can change it any time.</p>
       <label className="field">How often is chemo given?
@@ -55,7 +57,7 @@ export function Setup({ settings, onSettings, onDone }: { settings: Settings; on
         <input type="date" value={start} onChange={e => setStart(e.target.value)} />
       </label>
       <div className="notice">
-        Blood tests in this pattern: {tpl.plan.labSchedule.map(l => `${l.panels.map(p => PANEL_LABEL[p].split(' (')[0]).join(', ')} — ${l.label.toLowerCase()}`).join('; ')}.
+        Blood tests in this pattern: {tpl.plan.labSchedule.map(l => `${l.panels.map(p => PANEL_LABEL[p].split(' (')[0]).join(', ')}: ${l.label.toLowerCase()}`).join('; ')}.
         Low-immunity window: days {tpl.plan.nadirStartDay}–{tpl.plan.nadirEndDay}.
       </div>
       <label className="row" style={{ marginTop: 14 }}>
@@ -66,9 +68,28 @@ export function Setup({ settings, onSettings, onDone }: { settings: Settings; on
     </div>
   );
 
+  if (step === 2) return (
+    <div className="card">
+      <p className="muted">Step 2 of 3</p>
+      <h2>Who should you call?</h2>
+      <p className="muted">When a warning sign shows up, Nadir puts this number one tap away.</p>
+        <label className="field">Hospital or cancer centre
+          <input value={teamName} placeholder="Name of hospital or ward" onChange={e => setTeamName(e.target.value)} autoComplete="organization" />
+        </label>
+        <label className="field">24-hour number for chemo problems
+          <input type="tel" inputMode="tel" value={teamPhone} placeholder="+91" onChange={e => setTeamPhone(e.target.value)} />
+          <span className="muted" style={{ display: 'block', marginTop: 4, fontWeight: 400 }}>Usually on your chemotherapy alert card. Nadir shows it on every urgent warning. It stays on this device.</span>
+        </label>
+      <div className="row" style={{ marginTop: 16 }}>
+        <button className="btn" onClick={() => { onSettings({ ...settings, teamName: teamName.trim() || undefined, teamPhone: teamPhone.trim() || undefined }); setStep(3); }}>Next</button>
+        <button className="btn ghost" onClick={() => setStep(3)}>Add later</button>
+      </div>
+    </div>
+  );
+
   return (
     <div className="card">
-      <p className="muted">Step 2 of 2</p>
+      <p className="muted">Step 3 of 3</p>
       <h2>Your chemo medicines</h2>
       <p className="muted">Optional, but it lets Nadir remind you about tests your medicines need (for example liver or kidney tests). Check your treatment sheet.</p>
       <div className="chips" style={{ margin: '12px 0' }}>

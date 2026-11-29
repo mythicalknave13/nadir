@@ -5,17 +5,19 @@ import { BY_ID } from './dictionary';
 import type { CheckIn, StoredReport } from './store';
 import { RULES_CONFIG, type SymptomEntry } from './rules';
 import { SYMPTOM_LABEL } from './symptoms';
+import { SPEC_BY_ID, SRC } from './symptomSpec';
 
 export interface Point { cycle: number; day: number; value: number; date: string; low: boolean }
 export interface Series { id: string; name: string; unit: string; points: Point[]; refLow: number | null }
 /** How a finding should feel to the patient: steady (expected), watch (take care), tell (mention to the team). */
 export type Tone = 'steady' | 'watch' | 'tell';
-export type PatternKind = 'low' | 'recovery' | 'change' | 'symptom';
+export type PatternKind = 'low' | 'recovery' | 'change' | 'symptom' | 'buildup' | 'weight' | 'lab';
 /** The engine picks the picture from the shape of the data; the screen only draws it. */
 export type Viz =
   | { type: 'days'; length: number; window?: [number, number]; rows: { label: string; marks: number[]; span?: [number, number]; now?: number }[] }
-  | { type: 'change'; items: { label: string; from: number; to: number; fromLabel: string; toLabel: string; unit: string }[] };
-export interface Pattern { id: string; kind: PatternKind; tone: Tone; title: string; detail: string; evidence: string[]; viz?: Viz }
+  | { type: 'change'; items: { label: string; from: number; to: number; fromLabel: string; toLabel: string; unit: string }[] }
+  | { type: 'levels'; scale: string[]; items: { label: string; value: number }[] };
+export interface Pattern { id: string; kind: PatternKind; tone: Tone; title: string; detail: string; evidence: string[]; viz?: Viz; summary?: string; source?: string }
 
 export const PATTERN_ANALYTES = ['anc', 'plt', 'hb', 'wbc'] as const;
 
@@ -153,6 +155,155 @@ export function findPatterns(plan: TreatmentPlan, reports: StoredReport[], check
       viz: { type: 'days', length: len, rows: dayRows(new Map([...cycles].map(c => [c, { marks: hits.filter(h => h.cycle === c).map(h => h.day).sort((x, y) => x - y) }]))) },
     });
   }
+  out.push(...mergePeaks(ratingPatterns(plan, checkins, now, nowCycle, len, dayRows), len, nowCycle ? now.day : undefined));
+  out.push(...weightPatterns(checkins));
+  out.push(...labTrendPatterns(plan, reports));
+  // things to tell the team first, then things to watch, then the rest (stable, so the order above is kept within each group)
+  const rank: Record<Tone, number> = { tell: 0, watch: 1, steady: 2 };
+  return out.map((p, i) => ({ p, i })).sort((a, b) => rank[a.p.tone] - rank[b.p.tone] || a.i - b.i).map(x => x.p);
+}
+
+/** Everyday answers (spec v1.2): when each symptom peaks, what builds up across cycles, what has not settled before the next cycle, what is new. */
+function ratingPatterns(plan: TreatmentPlan, checkins: CheckIn[], now: ReturnType<typeof cycleInfo>, nowCycle: number | null, len: number,
+  dayRows: (m: Map<number, { marks: number[]; span?: [number, number] }>) => Extract<Viz, { type: 'days' }>['rows']): Pattern[] {
+  const out: Pattern[] = [];
+  const rated = checkins.filter(c => c.ratings && Object.keys(c.ratings).length)
+    .map(c => ({ c, ci: cycleInfo(plan, parseISO(c.date)) })).filter(x => x.ci.cycle >= 1 && x.ci.cycle <= plan.cycles)
+    .sort((a, b) => a.c.at.localeCompare(b.c.at));
+  const ids = [...new Set(rated.flatMap(x => Object.keys(x.c.ratings!)))].filter(id => SPEC_BY_ID[id]);
+  for (const id of ids) {
+    const def = SPEC_BY_ID[id];
+    const hits = rated.map(x => ({ cycle: x.ci.cycle, day: x.ci.day, v: x.c.ratings![id] ?? 0, at: x.c.at })).filter(h => h.v !== undefined);
+    const byCycle = new Map<number, typeof hits>();
+    for (const h of hits) byCycle.set(h.cycle, [...(byCycle.get(h.cycle) ?? []), h]);
+    const name = def.name;
+
+    // 1. peak day: in each cycle where it was felt, the first day it was at its worst
+    const felt = [...byCycle.entries()].filter(([, hs]) => hs.some(h => h.v > 0)).sort((a, b) => a[0] - b[0]);
+    if (felt.length >= 2) {
+      const peaks = felt.map(([c, hs]) => { const mx = Math.max(...hs.map(h => h.v)); const on = hs.filter(h => h.v > 0).map(h => h.day); return { c, peak: hs.find(h => h.v === mx)!.day, span: [Math.min(...on), Math.max(...on)] as [number, number] }; });
+      const lo = Math.min(...peaks.map(p => p.peak));
+      const soon = nowCycle != null && lo - now.day >= 0 && lo - now.day <= 3 && !byCycle.get(nowCycle)?.some(h => h.v > 0);
+      out.push({
+        id: `peak_${id}`, kind: 'symptom', tone: soon ? 'watch' : 'steady', title: `${name}: worst around ${dayRange(peaks.map(p => p.peak))} of each cycle`,
+        detail: soon ? `It may come up in the next few days. Ask your team what to do before it starts, for example when to take anti-sickness or other medicine.`
+          : 'Knowing when it usually happens can help you plan rest, food and help at home around those days.',
+        evidence: peaks.map(p => `Cycle ${p.c}: worst on day ${p.peak} (${def.options[Math.max(...byCycle.get(p.c)!.map(h => h.v))].toLowerCase()}), felt days ${p.span[0]} to ${p.span[1]}`),
+        summary: `${name} was usually worst around ${dayRange(peaks.map(p => p.peak))} in past cycles${soon ? ', so it may come up soon' : ''}.`,
+        viz: { type: 'days', length: len, rows: dayRows(new Map(peaks.map(p => [p.c, { marks: [p.peak], span: p.span }]))) },
+      });
+    }
+
+    // 2. builds up: the worst answer per cycle has gone up cycle after cycle (at least two cycles)
+    const worst = [...byCycle.entries()].sort((a, b) => a[0] - b[0]).map(([c, hs]) => ({ c, v: Math.max(...hs.map(h => h.v)) }));
+    const tail: typeof worst = [];
+    for (let i = worst.length - 1; i >= 0; i--) { if (!tail.length || worst[i].v < tail[0].v) tail.unshift(worst[i]); else break; }
+    if (tail.length >= 2 && tail[0].v >= 0 && tail.at(-1)!.v > 0) {
+      out.push({
+        id: `build_${id}`, kind: 'buildup', tone: 'tell', title: `${name}: worse in each of your last ${tail.length} cycles`,
+        detail: `${def.cumulative ? 'Sources say this can build up over cycles. ' : ''}Your care team asks to know about changes like this, so it is worth raising before your next treatment.`,
+        evidence: tail.map(t => `Cycle ${t.c}: worst answer "${def.options[t.v]}"`),
+        summary: `${name} has been worse in each of your last ${tail.length} cycles. Mention it before your next treatment.`,
+        source: def.cumulative ? 'Prescribing information (DailyMed); Macmillan' : undefined,
+        viz: { type: 'levels', scale: def.short, items: tail.map(t => ({ label: `Cycle ${t.c}`, value: t.v })) },
+      });
+    }
+
+    // 3. not settled before the next cycle: within two days of the next treatment, still worse than at the start of this cycle
+    if (nowCycle && now.daysToNextChemo != null && now.daysToNextChemo <= 2) {
+      const cur = byCycle.get(nowCycle) ?? [];
+      const last = cur.at(-1); const base = cur.find(h => h.day <= 1)?.v ?? 0;
+      if (last && last.v > base) out.push({
+        id: `unsettled_${id}`, kind: 'symptom', tone: 'tell', title: `${name}: not back to how it was before this cycle`,
+        detail: `Your next treatment is in ${now.daysToNextChemo} day${now.daysToNextChemo === 1 ? '' : 's'}. Your team will want to know this before they give the next dose.`,
+        evidence: [`Start of cycle ${nowCycle}: "${def.options[base]}"`, `Latest (day ${last.day}): "${def.options[last.v]}"`],
+        summary: `${name} has not settled and your next treatment is soon. Tell your team.`,
+        viz: { type: 'levels', scale: def.short, items: [{ label: 'Start of cycle', value: base }, { label: `Day ${last.day}`, value: last.v }] },
+      });
+    }
+
+    // 4. first time ever, in the last three days
+    const firstOn = hits.find(h => h.v > 0);
+    if (firstOn && Date.now() - new Date(firstOn.at).getTime() < 3 * 86400e3 && hits.filter(h => h.v > 0).length === hits.filter(h => h.v > 0 && h.at >= firstOn.at).length && hits.some(h => h.at < firstOn.at)) {
+      out.push({
+        id: `first_${id}`, kind: 'symptom', tone: 'watch', title: `${name}: first time since treatment started`,
+        detail: 'Cancer Research UK advises contacting your team about side effects that are troubling you.', source: SRC.cruk.label,
+        evidence: [`First logged on cycle ${firstOn.cycle}, day ${firstOn.day}: "${def.options[firstOn.v]}"`],
+        summary: `This is the first time you've logged ${name.toLowerCase()} since starting treatment.`,
+      });
+    }
+  }
+  return out;
+}
+
+const ROW_LABEL: Record<string, string> = { mouth_sores: 'Mouth', numbness_tingling: 'Tingling', muscle_pain: 'Aches', ringing_ears: 'Ears', limb_swelling: 'Swelling', breathless: 'Breathless', urination: 'Urine pain', hand_foot: 'Hands, feet', pain_general: 'Pain' };
+
+/** Many "worst around day X" findings read better as one timeline: a row per symptom across the cycle. Ones due soon stay separate. */
+function mergePeaks(ps: Pattern[], len: number, today?: number): Pattern[] {
+  const peaks = ps.filter(p => p.id.startsWith('peak_') && p.tone === 'steady');
+  if (peaks.length < 2) return ps;
+  const rows = peaks.map(p => {
+    const id = p.id.slice(5); const v = p.viz as Extract<Viz, { type: 'days' }>;
+    const real = v.rows.filter(r => r.marks.length);
+    return { label: ROW_LABEL[id] ?? SPEC_BY_ID[id].name, marks: [...new Set(real.flatMap(r => r.marks))].sort((a, b) => a - b),
+      span: [Math.min(...real.map(r => r.span![0])), Math.max(...real.map(r => r.span![1]))] as [number, number], now: today };
+  }).sort((a, b) => a.marks[0] - b.marks[0]);
+  const merged: Pattern = {
+    id: 'peaks', kind: 'symptom', tone: 'steady', title: 'When your side effects are usually worst',
+    detail: 'Dots are the days each one was at its worst; the shaded stretch is when you felt it. Knowing this can help you plan rest, food and help at home.',
+    evidence: peaks.map(p => `${p.title.split(':')[0]}: ${p.evidence.join('; ')}`),
+    summary: `${peaks[0].title.split(':')[0]} was usually worst around ${peaks[0].title.split('around ')[1].replace(/ of each cycle$/, '')} in past cycles.`,
+    viz: { type: 'days', length: len, rows },
+  };
+  return [...ps.filter(p => !peaks.includes(p)), merged];
+}
+
+/** Weight against the first weight logged, in the CTCAE v6 weight-loss bands (5%, 10%, 20%). */
+function weightPatterns(checkins: CheckIn[]): Pattern[] {
+  const ws = checkins.filter(c => c.weightKg).sort((a, b) => a.at.localeCompare(b.at));
+  if (ws.length < 2) return [];
+  const base = ws[0].weightKg!, last = ws.at(-1)!.weightKg!;
+  const pct = ((base - last) / base) * 100;
+  const band = pct >= 20 ? 20 : pct >= 10 ? 10 : pct >= 5 ? 5 : 0;
+  if (!band) return [];
+  return [{
+    id: 'weight_loss', kind: 'weight', tone: 'tell', title: `Weight: ${Math.round(pct * 10) / 10}% lower than when you started`,
+    detail: 'Your care team may want to know. Mention it at your next contact.', source: 'NCI CTCAE v6.0 weight loss bands (5%, 10%, 20% from baseline)',
+    evidence: [`Starting weight ${base} kg (${ws[0].date})`, `Latest ${last} kg (${ws.at(-1)!.date})`],
+    summary: `Your weight is ${Math.round(pct * 10) / 10}% lower than when you started. Mention it at your next contact.`,
+    viz: { type: 'change', items: [{ label: 'Weight', from: base, to: last, fromLabel: 'Start', toLabel: 'Latest', unit: 'kg' }] },
+  }];
+}
+
+const ULN_BANDS: Record<string, number[]> = { alt: [1, 3, 5, 20], ast: [1, 3, 5, 20], bili_total: [1, 1.5, 3, 10], creat: [1, 1.5, 3, 6] };
+const gradeOf = (id: string, xuln: number) => ULN_BANDS[id].filter(b => xuln > b).length;
+
+/** Liver and kidney results: moving into a higher NCI grade band, or rising at each pre-treatment check. */
+function labTrendPatterns(plan: TreatmentPlan, reports: StoredReport[]): Pattern[] {
+  const out: Pattern[] = [];
+  const sorted = reports.filter(r => r.confirmed).sort((a, b) => a.collectedOn.localeCompare(b.collectedOn));
+  for (const id of Object.keys(ULN_BANDS)) {
+    const pts = sorted.map(r => ({ r, row: r.rows.find(x => x.analyteId === id && x.canonical != null && !x.issues.length) })).filter(x => x.row && x.row.refHigh);
+    if (pts.length < 2) continue;
+    const name = BY_ID[id].name.split(' (')[0];
+    const g = pts.map(p => gradeOf(id, p.row!.value / p.row!.refHigh!));
+    const a = pts.at(-2)!, b = pts.at(-1)!;
+    if (g.at(-1)! > g.at(-2)!) out.push({
+      id: `lab_band_${id}`, kind: 'lab', tone: 'tell', title: `${name}: moved into a higher band of the NCI grading scale`,
+      detail: 'Your oncology team interprets these results. Please ask them about it at your next visit.', source: 'NCI CTCAE v6.0',
+      evidence: [`${a.r.collectedOn}: ${a.row!.valueText} ${a.row!.unitText} (lab's upper limit ${a.row!.refHigh})`, `${b.r.collectedOn}: ${b.row!.valueText} ${b.row!.unitText}`],
+      summary: `Your ${name} result moved into a higher band of the NCI grading scale. Ask your team about it.`,
+      viz: { type: 'change', items: [{ label: name, from: a.row!.value, to: b.row!.value, fromLabel: a.r.collectedOn.slice(5), toLabel: b.r.collectedOn.slice(5), unit: a.row!.unitText }] },
+    });
+    // pre-treatment checks: the last two days of a cycle or before cycle 1
+    const pre = pts.filter(p => { const ci = cycleInfo(plan, parseISO(p.r.collectedOn)); return ci.cycle === 0 || ci.day >= plan.cycleLengthDays - 1 || ci.day === 1; });
+    if (pre.length >= 3 && pre.slice(-3).every((p, i, arr) => i === 0 || p.row!.canonical! > arr[i - 1].row!.canonical!)) out.push({
+      id: `lab_rising_${id}`, kind: 'lab', tone: 'tell', title: `${name}: higher at each of your last 3 pre-treatment checks`,
+      detail: 'You may want to ask your team what this trend means for you.', source: 'Prescribing information (DailyMed)',
+      evidence: pre.slice(-3).map(p => `${p.r.collectedOn}: ${p.row!.valueText} ${p.row!.unitText}`),
+      summary: `Your ${name} has been higher at each of your last 3 pre-treatment checks.`,
+    });
+  }
   return out;
 }
 
@@ -195,13 +346,32 @@ export function howItsGoing(plan: TreatmentPlan, reports: StoredReport[], checki
   if (deeper.length) points.push({ tone: 'tell', text: `${deeper.map(p => p.title.split(':')[0]).join(' and ')} dipped deeper this cycle than last. Mention it at your next visit.` });
   else if (changes.length) points.push({ tone: 'steady', text: changes.some(p => p.id.includes('milder')) ? 'Your latest low was milder than the cycle before.' : 'This cycle is following much the same path as the last one.' });
 
+  // Build-ups, weight and liver or kidney trends worth telling the team about.
+  for (const p of ps.filter(p => ['buildup', 'weight', 'lab'].includes(p.kind) && p.summary).slice(0, 2)) points.push({ tone: p.tone, text: p.summary! });
+
+  // How an everyday answer changed since the last check-in (descriptive only).
+  const rated = checkins.filter(c => c.ratings && Object.keys(c.ratings).length).sort((a, b) => b.at.localeCompare(a.at));
+  if (rated.length >= 2 && today.getTime() - new Date(rated[0].at).getTime() < 2 * 86400e3) {
+    const [cur, prev] = rated;
+    for (const [id, v] of Object.entries(cur.ratings!)) {
+      const def = SPEC_BY_ID[id]; const pv = prev.ratings?.[id];
+      if (def && pv !== undefined && v > pv) { points.push({ tone: 'watch', text: `${def.name} went from "${def.short[pv]}" to "${def.short[v]}" since your last check-in.` }); break; }
+    }
+  }
+
   // Symptoms that tend to come back, most relevant first.
   for (const p of ps.filter(p => p.kind === 'symptom').sort((a, b) => (a.tone === 'watch' ? -1 : 0) - (b.tone === 'watch' ? -1 : 0)).slice(0, 2)) {
-    points.push({ tone: p.tone, text: `${p.title.split(':')[0]} started around ${p.title.split('around ')[1].replace(/ in \d+ cycles$/, '')} in past cycles${p.tone === 'watch' ? ', so it may come up soon' : ''}.` });
+    points.push({ tone: p.tone, text: p.summary ?? `${p.title.split(':')[0]} started around ${p.title.split('around ')[1].replace(/ in \d+ cycles$/, '')} in past cycles${p.tone === 'watch' ? ', so it may come up soon' : ''}.` });
   }
 
   const enoughData = ps.length > 0;
   if (!enoughData) points.push({ tone: 'steady', text: hist.reports === 0 ? 'Add a lab report to start seeing your own patterns.' : `So far: ${hist.reports} report${hist.reports === 1 ? '' : 's'} across ${hist.cycles} cycle${hist.cycles === 1 ? '' : 's'}. Patterns appear once there are readings from two cycles.` });
+
+  // Keep it short: the fever warning and where today sits, then at most three more, most urgent first.
+  const lead = points.filter(p => p.text.startsWith('A fever was logged') || p.text.startsWith("You're on day"));
+  const rank: Record<Tone, number> = { tell: 0, watch: 1, steady: 2 };
+  const rest = points.filter(p => !lead.includes(p)).map((p, i) => ({ p, i })).sort((a, b) => rank[a.p.tone] - rank[b.p.tone] || a.i - b.i).slice(0, 3).map(x => x.p);
+  points.splice(0, points.length, ...lead, ...rest);
 
   const tone: Tone = points.some(p => p.tone === 'tell') ? 'tell' : points.some(p => p.tone === 'watch') ? 'watch' : 'steady';
   const headline = fever ? 'Check Today first'

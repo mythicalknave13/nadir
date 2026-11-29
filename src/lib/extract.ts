@@ -1,6 +1,6 @@
 // Full report pipeline: PDF text → redaction → dictionary parse → AI only for leftovers → grounding.
 import { parseLine, parseReport, groundingIssues, addCalculatedRows, type LabRow } from './parser';
-import { redact } from './redact';
+import { nameOnReport, redact } from './redact';
 import { runHybrid, type UiLang } from './hybrid';
 import { readPdf } from './pdf';
 
@@ -11,6 +11,7 @@ export interface ExtractResult {
   aiUsed: boolean;
   aiNote?: string;
   collectedOn?: string;
+  nameOnReport?: string; // read on this device only, never sent
 }
 
 const SCHEMA = {
@@ -66,7 +67,7 @@ export async function extractFromPdf(buf: ArrayBuffer, lang: UiLang, opts: { all
     }
   }
   const date = /(?:collected|collection|sample\s*date|reported|date)\s*[:\-]?\s*(\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4}|\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4})/i.exec(full)?.[1];
-  return { rows, hasTextLayer: true, redactions, aiUsed, aiNote, collectedOn: date };
+  return { rows, hasTextLayer: true, redactions, aiUsed, aiNote, collectedOn: date, nameOnReport: nameOnReport(full) };
 }
 
 async function extractFromScan(jpeg: string, lang: UiLang): Promise<ExtractResult> {

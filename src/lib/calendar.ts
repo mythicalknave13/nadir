@@ -11,6 +11,7 @@ export interface TreatmentPlan {
   drugs: string[];
   labSchedule: LabScheduleItem[];
   confirmedWithTeam: boolean;
+  feverC?: number;   // the care team's "call us at" temperature; default 37.5 °C (Macmillan, CRUK)
 }
 
 export const TEMPLATES: { id: string; name: string; plan: Omit<TreatmentPlan, 'startDate' | 'drugs' | 'confirmedWithTeam'> }[] = [

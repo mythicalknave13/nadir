@@ -5,7 +5,9 @@ const POINTS = [
   { icon: 'M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z', color: 'var(--tint)', title: 'Private by design', text: 'Reports are read on this device. Nothing leaves without your say.' },
 ];
 
-export function Welcome({ onContinue }: { onContinue: () => void }) {
+const LANGS = [['en', 'English'], ['ml', 'മലയാളം'], ['hi', 'हिन्दी']] as const;
+
+export function Welcome({ onContinue, lang, onLang }: { onContinue: () => void; lang: 'en' | 'ml' | 'hi'; onLang: (l: 'en' | 'ml' | 'hi') => void }) {
   return (
     <div className="welcome">
       <div className="welcome-icon" aria-hidden>
@@ -13,6 +15,13 @@ export function Welcome({ onContinue }: { onContinue: () => void }) {
       </div>
       <h1>Welcome to Nadir</h1>
       <p className="welcome-sub">A calm companion for the weeks between chemo cycles.</p>
+      <div className="welcome-lang" role="group" aria-label="Language for explanations">
+        <span>Explanations in</span>
+        <div className="chips">
+          {LANGS.map(([v, l]) => <button key={v} lang={v} className={`chip ${lang === v ? 'on' : ''}`} aria-pressed={lang === v} onClick={() => onLang(v)}>{l}</button>)}
+        </div>
+        {lang !== 'en' && <small>Lab results are explained in {lang === 'ml' ? 'Malayalam' : 'Hindi'}. Warnings and app text stay in checked English for now.</small>}
+      </div>
       <ul className="welcome-points">
         {POINTS.map(p => (
           <li key={p.title}>
@@ -24,6 +33,7 @@ export function Welcome({ onContinue }: { onContinue: () => void }) {
       <div className="welcome-foot">
         <p>Nadir does not diagnose or treat. Your care team decides.</p>
         <button className="btn block" onClick={onContinue}>Continue</button>
+        <a className="btn ghost block welcome-sample" href="/?judge">Try a sample patient</a>
       </div>
     </div>
   );

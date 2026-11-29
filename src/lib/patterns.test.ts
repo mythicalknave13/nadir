@@ -94,3 +94,51 @@ describe('how it is going (rules, no AI)', () => {
     expect(findPatterns(plan, both, []).filter(p => p.kind === 'recovery')).toHaveLength(1);
   });
 });
+
+describe('everyday answers and trends (spec v1.2)', () => {
+  const at = (c: number, d: number) => new Date(`${day(c, d)}T12:00:00`);
+  const ck = (c: number, d: number, ratings: Record<string, number>, extra: Partial<CheckIn> = {}): CheckIn => ({ date: day(c, d), at: at(c, d).toISOString(), ratings, ...extra });
+  const hist: CheckIn[] = [
+    ck(1, 1, { nausea: 0, numbness_tingling: 0 }, { weightKg: 62 }), ck(1, 2, { nausea: 2, fatigue: 1 }), ck(1, 3, { nausea: 1, fatigue: 2 }), ck(1, 6, { numbness_tingling: 1 }),
+    ck(2, 1, { nausea: 0 }, { weightKg: 60.5 }), ck(2, 2, { nausea: 2, fatigue: 2 }), ck(2, 3, { fatigue: 1 }), ck(2, 5, { numbness_tingling: 2 }, { weightKg: 58.6 }),
+  ];
+  it('finds the day each symptom peaks, with a picture of the days', () => {
+    const p = findPatterns(plan, [], hist, at(2, 12)).find(x => x.id === 'peaks')!;
+    const row = p.viz?.type === 'days' ? p.viz.rows.find(r => r.label === 'Nausea') : undefined;
+    expect(row?.marks).toEqual([2]); expect(row?.now).toBe(12);
+  });
+  it('warns ahead of a peak that is due in the next few days', () => {
+    expect(findPatterns(plan, [], hist, at(3, 1)).find(x => x.id === 'peak_nausea')?.tone).toBe('watch');
+  });
+  it('spots a symptom building up across cycles and draws it on its own scale', () => {
+    const p = findPatterns(plan, [], hist, at(2, 12)).find(x => x.id === 'build_numbness_tingling')!;
+    expect(p.tone).toBe('tell'); expect(p.viz?.type).toBe('levels'); expect(p.detail).toContain('build up');
+  });
+  it('flags weight loss in the CTCAE bands', () => {
+    const p = findPatterns(plan, [], hist, at(2, 12)).find(x => x.id === 'weight_loss')!;
+    expect(p.title).toMatch(/5\.5% lower/);
+  });
+  it('flags a symptom that has not settled just before the next cycle', () => {
+    const late = [...hist, ck(2, 20, { numbness_tingling: 2 })];
+    expect(findPatterns(plan, [], late, at(2, 20)).some(x => x.id === 'unsettled_numbness_tingling')).toBe(true);
+  });
+  it('flags a liver result moving into a higher NCI band', () => {
+    const liver = (c: number, d: number, alt: number): StoredReport => ({ id: `l${c}${d}`, addedAt: '', collectedOn: day(c, d), fileName: '', confirmed: true,
+      rows: parseReport([`SGPT (ALT)   ${alt}${alt > 40 ? ' H' : ''}   U/L   0 - 40`]).rows });
+    const p = findPatterns(plan, [liver(1, 1, 24), liver(1, 21, 58)], [], at(2, 3)).find(x => x.id === 'lab_band_alt');
+    expect(p?.tone).toBe('tell');
+  });
+  it('puts things to tell the team first', () => {
+    const ps2 = findPatterns(plan, reports, hist, at(2, 12));
+    const firstSteady = ps2.findIndex(p => p.tone === 'steady');
+    expect(ps2.slice(firstSteady).some(p => p.tone === 'tell')).toBe(false);
+  });
+  it('summarises build-ups and changes since the last check-in in plain words', () => {
+    const noWeight = hist.map(({ weightKg: _w, ...c }) => c);
+    const o = howItsGoing(plan, reports, [...noWeight, ck(2, 12, { fatigue: 1 }), ck(2, 13, { fatigue: 2 })], at(2, 13));
+    expect(o.points.length).toBeLessThanOrEqual(5);
+    expect(o.points.some(p => p.text.includes('worse in each of your last 2 cycles'))).toBe(true);
+    expect(o.points.some(p => p.text.startsWith('Tiredness went from'))).toBe(true);
+  });
+});
+
