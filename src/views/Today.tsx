@@ -94,14 +94,17 @@ export function Today({ plan, ci, reports, checkins, settings, onChange, goRepor
         <div className="spread"><h3>How are you feeling today?</h3>{latestCheck && <span className="muted">Last check-in {new Date(latestCheck.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>}</div>
         <p className="muted" style={{ marginTop: 2 }}>{ci?.inNadir ? 'Low-immunity window: check in twice a day.' : 'Once a day is enough.'}</p>
         <Describe temp={temp} setTemp={setTemp} onFound={keys => { setSym(s => ({ ...s, ...Object.fromEntries(keys.map(k => [k, true])) })); setStage('checked'); }} />
-        {stage === 'idle'
-          ? <button className="link-btn" onClick={() => setStage('signs')}>Prefer to tap? Show the warning signs</button>
-          : <>
-            <h3 className="q-section">{stage === 'checked' ? 'Is this right? Tap to change' : 'Warning signs'} <span className="muted">tap any that apply</span></h3>
-            <div className="chips">
-              {SYMPTOMS.map(s => <button key={s.key} className={`chip ${sym[s.key] ? 'on' : ''}`} aria-pressed={!!sym[s.key]} onClick={() => setSym({ ...sym, [s.key]: !sym[s.key] })}>{s.label}</button>)}
-            </div>
-          </>}
+        {stage === 'idle' && <button className="link-btn" onClick={() => setStage('signs')}>Prefer to tap? Show the warning signs</button>}
+        {stage === 'checked' && <div className="chips" style={{ marginTop: 10 }}>
+          {SYMPTOMS.filter(s => sym[s.key]).map(s => <button key={s.key} className="chip on" aria-pressed onClick={() => setSym({ ...sym, [s.key]: false })}>{s.label} ✕</button>)}
+          <button className="chip add" onClick={() => setStage('signs')}>+ Add or change</button>
+        </div>}
+        {stage === 'signs' && <>
+          <h3 className="q-section">Warning signs <span className="muted">tap any that apply</span></h3>
+          <div className="chips">
+            {SYMPTOMS.map(s => <button key={s.key} className={`chip ${sym[s.key] ? 'on' : ''}`} aria-pressed={!!sym[s.key]} onClick={() => setSym({ ...sym, [s.key]: !sym[s.key] })}>{s.label}</button>)}
+          </div>
+        </>}
         <details className="more-q">
           <summary>Daily questions <span className="muted">&nbsp;tiredness, sickness, mouth, bowels and more</span></summary>
           {qs.core.map(q => <Question key={q.id} q={q} value={ratings[q.id]} extras={extras} onValue={v => setRatings({ ...ratings, [q.id]: v })} onExtra={(id, v) => setExtras({ ...extras, [id]: v })} />)}
@@ -218,7 +221,6 @@ function Describe({ onFound, temp, setTemp }: { onFound: (keys: SymptomKey[]) =>
         {found.keys.length || found.tempC !== undefined
           ? <p><b>We picked out:</b> {[...found.keys.map(k => SYMPTOM_LABEL[k]), ...(found.tempC !== undefined ? [`temperature ${found.tempC} °C`] : [])].join(', ')}.</p>
           : <p>No warning signs picked out. Tap any below that apply.</p>}
-        {found.question && <p className="describe-q">{found.question}</p>}
         <p className="muted">{found.how} What to do next comes from fixed clinical rules, not AI.</p>
       </div>}
     </div>
