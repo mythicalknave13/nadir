@@ -146,7 +146,7 @@ export function labWarnings(rows: LabRow[], opts: { recentFever: boolean; ci: Cy
             detail: 'Very low neutrophils together with a fever is an emergency. Call your care team now.' }
         : { id: 'anc_severe', level: 'watch', source: `${S.ctcae}; Macmillan and Cancer Research UK patient advice`, related: ['anc'],
             title: 'Neutrophils very low: watch for infection',
-            detail: 'Protection against infection is very low for the next few days. Check her temperature twice a day, wash hands often, and avoid crowds and anyone who is unwell.',
+            detail: 'Your protection against infection is very low for the next few days. Check your temperature twice a day, wash your hands often, and avoid crowds and anyone who is unwell.',
             watchFor: ['A temperature of 37.5 °C or above, or below 36 °C', 'Shivering, chills, or suddenly feeling unwell', 'A sore throat, cough, or burning when passing urine'] });
     } else if (v < C.ancLow) {
       w.push({ id: 'anc_low', level: 'next_visit', source: S.ctcae, related: ['anc'],
