@@ -52,6 +52,22 @@ export function WarningCard({ w, action }: { w: Warning; action?: React.ReactNod
   );
 }
 
+/** All "call now" reasons in one card with a single call button, so an emergency reads as one clear instruction. */
+export function UrgentCard({ items }: { items: Warning[] }) {
+  if (items.length === 1) return <WarningCard w={items[0]} />;
+  return (
+    <div className="warning call_now" role="alert">
+      <div className="level">{LEVEL_LABEL.call_now}</div>
+      <h3>{items.length} warning signs together</h3>
+      <ul className="urgent-list">
+        {items.map(w => <li key={w.id}><b>{w.title}.</b> {w.detail}</li>)}
+      </ul>
+      <div className="source">Sources: {[...new Set(items.map(w => w.source))].join('; ')}</div>
+      <CallTeam urgent />
+    </div>
+  );
+}
+
 /** Puts the team's 24-hour number one tap away on every urgent warning. */
 export function CallTeam({ urgent }: { urgent: boolean }) {
   const t = getTeam();

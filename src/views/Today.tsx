@@ -5,7 +5,7 @@ import { saveCheckin, getAcks, saveAcks, type CheckIn, type Settings, type Store
 import { BY_ID, type Panel } from '../lib/dictionary';
 import { PANEL_LABEL } from '../lib/drugs';
 import { sendCircleAlert } from '../lib/circle';
-import { RoutePill, WarningCard, fmtDate } from './common';
+import { RoutePill, WarningCard, UrgentCard, fmtDate } from './common';
 import { findTemperature, matchWords, mergeFound, parseModel, SYMPTOM_SCHEMA, SYMPTOM_SYSTEM, type SymptomKey } from '../lib/describe';
 import { redact } from '../lib/redact';
 import { runHybrid, type RouteEntry } from '../lib/hybrid';
@@ -86,7 +86,7 @@ export function Today({ plan, ci, reports, checkins, settings, onChange, goRepor
       )}
 
       {warnings.some(w => w.level === 'call_now') && <div id="urgent" style={{ marginBottom: 6 }}>
-        {warnings.filter(w => w.level === 'call_now').map(w => <WarningCard key={w.id} w={w} />)}
+        <UrgentCard items={warnings.filter(w => w.level === 'call_now')} />
       </div>}
       {warnings.length === 0 && latestCheck && <div className="card"><h3>Nothing worrying in today's check-in</h3><p className="muted">If anything changes, check in again. Always call your team if you feel unwell, whatever the app says.</p></div>}
 
@@ -117,7 +117,7 @@ export function Today({ plan, ci, reports, checkins, settings, onChange, goRepor
           <label className="q-row"><span className="q-text">Weight today (kg)</span>
             <input className="q-num" inputMode="decimal" placeholder="e.g. 62.5" value={weight} onChange={e => setWeight(e.target.value)} /></label>
         </details>
-        {(stage !== 'idle' || temp || Object.keys(ratings).length > 0) && <button className="btn wide" style={{ marginTop: 14 }} onClick={submit}>Save check-in</button>}
+        {(stage !== 'idle' || temp || Object.keys(ratings).length > 0) && <button className="btn wide" style={{ marginTop: 14 }} onClick={submit}>{stage === 'checked' ? 'Save and see what to do' : 'Save check-in'}</button>}
       </div>
 
       {warnings.some(w => w.level !== 'call_now') && <div style={{ marginBottom: 6 }}>
@@ -221,7 +221,8 @@ function Describe({ onFound, temp, setTemp }: { onFound: (keys: SymptomKey[]) =>
         {found.keys.length || found.tempC !== undefined
           ? <p><b>We picked out:</b> {[...found.keys.map(k => SYMPTOM_LABEL[k]), ...(found.tempC !== undefined ? [`temperature ${found.tempC} °C`] : [])].join(', ')}.</p>
           : <p>No warning signs picked out. Tap any below that apply.</p>}
-        <p className="muted">{found.how} What to do next comes from fixed clinical rules, not AI.</p>
+        <p className="muted">{found.how}</p>
+        <p className="rules-note">Nadir's clinical rules decide what to do next, not the AI.</p>
       </div>}
     </div>
   );

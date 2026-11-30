@@ -118,7 +118,7 @@ function JudgeBanner({ onReset }: { onReset: () => void }) {
       <summary style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8, minHeight: 32 }}><span className="eyebrow" style={{ color: 'var(--tint)', whiteSpace: 'nowrap' }}>Judge demo</span><span className="muted">Fictional patient, cycle 2 day 12</span></summary>
       <p style={{ fontSize: '0.92rem', margin: '8px 0 0' }}>The low-count window of a 21-day plan. Today's check-in has not been done yet.</p>
       <ol style={{ margin: '8px 0 0', paddingLeft: 18, fontSize: '0.9rem', lineHeight: 1.5 }}>
-        <li><b>Today</b>: in the check-in, describe how she feels, for example <i>shivering since evening, temp 38.4</i>. The AI ticks the boxes; save, and the fever rule fires "Call your team now". Rules decide this, not AI.</li>
+        <li><b>Today</b>: type <i>shivering since evening, temp 38.4</i> and tap <b>Check</b>. On-device AI picks out the signs; tap <b>Save and see what to do</b> and the fever rules fire "Call your team now". Rules decide this, not AI.</li>
         <li><b>Reports</b> → tap <b>Explain</b> on a low value. With Gemini Nano in Chrome it runs on this device; the answer is shown only if it agrees with the lab range.</li>
         <li><b>Privacy</b>: the ledger shows where every AI request ran and how many bytes left the device.</li>
         <li>Turn off Wi-Fi and repeat step 2. It still works.</li>
