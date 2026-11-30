@@ -6,7 +6,7 @@
 
 Built for **#BuildHybridAI 2026** (Web / Chrome).
 
-**Try it in 60 seconds:** https://nadir-care.web.app/?judge (no sign-in; a fictional patient on cycle 2, day 12 with a fever logged in the low-count window. Uses a separate demo database.) For on-device AI, open it in desktop Chrome with Gemini Nano available.
+**Try it in 60 seconds:** https://nadir-care.web.app/?judge (no sign-in; a fictional patient on cycle 2, day 12, in the low-count window with very low neutrophils. Type "shivering since evening, temp 38.4", tap Check, then Save and see what to do. Uses a separate demo database.) For on-device AI, open it in desktop Chrome with Gemini Nano available.
 
 ## For judges: criteria → evidence
 
@@ -33,11 +33,11 @@ Built for **#BuildHybridAI 2026** (Web / Chrome).
 | **Treatment calendar** | Cycle length, day, low-immunity (nadir) window, blood tests the team asked for, .ics export |
 | **Lab PDF reader** | pdf.js in the browser → rule-based redaction → dictionary of 25+ oncology analytes with Indian and SI unit conversion → AI only for lines the dictionary can't read |
 | **Grounding check** | Every value must appear verbatim in the report, convert to a known unit and be physically plausible. Anything uncertain is shown for confirmation and never used for warnings until confirmed |
-| **Cycle-aware warnings** | Four plain levels: *Call now · Contact today · Mention at next visit · For information*. Each shows its source |
+| **Cycle-aware warnings** | Five plain levels: *Call now · Contact today · Watch closely · Mention at next visit · For information*. Each shows its source. A very low blood count with no fever gives "Watch closely" and lists exactly what to watch for; the same result with a logged fever becomes "Call now". Several call-now reasons are shown as one card with one call button |
 | **Check before you travel** | Before a cycle, flags counts below common treatment thresholds: "Call your oncology team before you travel" |
 | **Drug-aware test reminders** | If your medicine's prescribing information recommends liver/kidney/electrolyte tests and none are on record, Nadir recommends one |
 | **Daily check-in** | Temperature and tap-to-select symptoms, based on UKONS triage; two or more "today" problems escalate to "call now" |
-| **In your own words** | Type how you feel ("shivering since evening, temp 38.4"). The AI only ticks the matching warning signs and fills in the temperature for the person to confirm; a fixed word check runs every time, so a clear word like "shivering" is never missed even with no AI available. The fixed rules then decide what to do |
+| **In your own words** | The first thing on Today. Type how you feel ("shivering since evening, temp 38.4") and tap Check. The AI only ticks the matching warning signs and fills in the temperature for the person to confirm; a fixed word check runs every time, so a clear word like "shivering" is never missed even with no AI available. The fixed rules then decide what to do |
 | **One tap to the care team** | Setup and the Plan tab save the hospital and its 24-hour number; every "call now" and "contact today" warning shows a call button |
 | **Care circle** | A family member gets the alert level and title only, never values or reports |
 | **Cycle patterns** | Every report and check-in is placed on its cycle day, on the device: "Neutrophils lowest on days 10 to 11 of each cycle", "dropped further in cycle 2", "mouth sores start around day 7". Plain arithmetic, no AI; one chart overlays every cycle against the expected low window |
