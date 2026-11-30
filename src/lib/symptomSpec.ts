@@ -167,7 +167,7 @@ export interface Ratings { ratings?: Record<string, number>; extras?: Record<str
 /** Warnings from the everyday questions. Only the most urgent rule per symptom is shown. */
 export function ratingWarnings(c: Ratings, drugs: string[] = []): Warning[] {
   const w: Warning[] = [];
-  const order: Level[] = ['call_now', 'today', 'next_visit', 'info'];
+  const order: Level[] = ['call_now', 'today', 'watch', 'next_visit', 'info'];
   for (const [id, level] of Object.entries(c.ratings ?? {})) {
     const def = SPEC_BY_ID[id];
     if (!def || !level) continue;

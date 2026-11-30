@@ -8,11 +8,12 @@ import { findDrug, PANEL_LABEL } from './drugs';
 import type { CycleInfo } from './calendar';
 import { ratingWarnings } from './symptomSpec';
 
-export type Level = 'call_now' | 'today' | 'next_visit' | 'info';
+export type Level = 'call_now' | 'today' | 'watch' | 'next_visit' | 'info';
 
 export const LEVEL_LABEL: Record<Level, string> = {
   call_now: 'Call your cancer care team now',
   today: 'Contact your care team today',
+  watch: 'Watch closely',
   next_visit: 'Mention at your next visit',
   info: 'For your information',
 };
@@ -24,6 +25,7 @@ export interface Warning {
   detail: string;     // one or two sentences, what it means + what to do
   source: string;     // citation key shown as "Source"
   related?: string[]; // analyte ids or symptom ids
+  watchFor?: string[]; // 'watch' level: the signs that mean call straight away
 }
 
 export const RULES_CONFIG = {
@@ -136,10 +138,16 @@ export function labWarnings(rows: LabRow[], opts: { recentFever: boolean; ci: Cy
   if (anc) {
     const v = anc.canonical!;
     if (v < C.ancSevere) {
-      w.push({ id: 'anc_severe', level: opts.recentFever ? 'call_now' : 'today', source: S.ctcae, related: ['anc'],
-        title: 'Neutrophils very low', detail: opts.recentFever
-          ? 'Very low neutrophils together with a fever is an emergency. Call your care team now.'
-          : 'Your infection protection is very low right now. Contact your care team today, check your temperature regularly, and call immediately if you get a fever or chills.' });
+      // Without a fever, a very low count is expected around the low point of a cycle and the team already has the
+      // result. Patient advice (Macmillan, Cancer Research UK) is to watch for signs of infection and call straight away
+      // if they appear, so the card says exactly what to watch for. With a fever it is an emergency.
+      w.push(opts.recentFever
+        ? { id: 'anc_severe', level: 'call_now', source: S.ctcae, related: ['anc'], title: 'Neutrophils very low',
+            detail: 'Very low neutrophils together with a fever is an emergency. Call your care team now.' }
+        : { id: 'anc_severe', level: 'watch', source: `${S.ctcae}; Macmillan and Cancer Research UK patient advice`, related: ['anc'],
+            title: 'Neutrophils very low: watch for infection',
+            detail: 'Protection against infection is very low for the next few days. Check her temperature twice a day, wash hands often, and avoid crowds and anyone who is unwell.',
+            watchFor: ['A temperature of 37.5 °C or above, or below 36 °C', 'Shivering, chills, or suddenly feeling unwell', 'A sore throat, cough, or burning when passing urine'] });
     } else if (v < C.ancLow) {
       w.push({ id: 'anc_low', level: 'next_visit', source: S.ctcae, related: ['anc'],
         title: 'Neutrophils low', detail: 'Your infection protection is lower than usual. Check your temperature twice a day and avoid crowds and people who are unwell. Call if you get a fever.' });
@@ -223,5 +231,5 @@ export function testGaps(drugNames: string[], recentPanels: Set<Panel>): TestGap
   }));
 }
 
-export const LEVEL_ORDER: Level[] = ['call_now', 'today', 'next_visit', 'info'];
+export const LEVEL_ORDER: Level[] = ['call_now', 'today', 'watch', 'next_visit', 'info'];
 export const sortWarnings = (w: Warning[]) => [...w].sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level));

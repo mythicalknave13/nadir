@@ -39,7 +39,9 @@ describe('labs', () => {
     expect(w.find(x => x.id === 'anc_severe')!.level).toBe('call_now');
   });
   it('very low ANC without fever is contact-today', () => {
-    expect(labWarnings(rows, { recentFever: false, ci: null }).find(x => x.id === 'anc_severe')!.level).toBe('today');
+    const calm = labWarnings(rows, { recentFever: false, ci: null }).find(x => x.id === 'anc_severe')!;
+    expect(calm.level).toBe('watch');
+    expect(calm.watchFor!.join(' ')).toContain('37.5');
   });
   it('tumour markers never alarm', () => {
     expect(labWarnings(rows, { recentFever: false, ci: null }).find(x => x.id === 'tm_cea')!.level).toBe('info');

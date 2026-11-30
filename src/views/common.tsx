@@ -39,6 +39,12 @@ export function WarningCard({ w, action }: { w: Warning; action?: React.ReactNod
       <div className="level">{LEVEL_LABEL[w.level]}</div>
       <h3>{w.title}</h3>
       <p style={{ margin: 0 }}>{w.detail}</p>
+      {w.watchFor && (
+        <div className="watch-for">
+          <div className="watch-head">Call the team straight away if you notice:</div>
+          <ul>{w.watchFor.map(x => <li key={x}>{x}</li>)}</ul>
+        </div>
+      )}
       <div className="source">Source: {w.source}</div>
       {(w.level === 'call_now' || w.level === 'today') && <CallTeam urgent={w.level === 'call_now'} />}
       {action}

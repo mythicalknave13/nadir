@@ -84,7 +84,7 @@ export function Today({ plan, ci, reports, checkins, settings, onChange, goRepor
       )}
 
       {warnings.length > 0 && <div style={{ marginBottom: 6 }}>
-        {warnings.filter(w => w.level === 'call_now' || w.level === 'today').map(w => <WarningCard key={w.id} w={w} />)}
+        {warnings.filter(w => w.level === 'call_now' || w.level === 'today' || w.level === 'watch').map(w => <WarningCard key={w.id} w={w} />)}
         <LaterList items={warnings.filter(w => w.level === 'next_visit' || w.level === 'info')} />
       </div>}
       {overview.enoughData && overviewLine && <button className={`card overview tone-${overview.tone}`} onClick={goPatterns} style={{ textAlign: 'left', width: '100%', cursor: 'pointer' }}>
