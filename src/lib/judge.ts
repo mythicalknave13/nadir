@@ -1,5 +1,5 @@
-// Judge mode (/?judge): a fictional patient on day 12 of cycle 2 with a fever logged in the
-// low-count window, so the whole flow can be seen in one click. Uses its own database (see store.ts).
+// Judge mode (/?judge): a fictional patient on day 12 of cycle 2, in the low-count window, with
+// today's check-in still to do, so the judge sees the fever rule fire only after describing symptoms. Uses its own database (see store.ts).
 import { addDays, TEMPLATES, toISO, type TreatmentPlan } from './calendar';
 import { addCalculatedRows, parseReport } from './parser';
 import { readPdf } from './pdf';
@@ -58,5 +58,5 @@ export async function seedJudge(force = false) {
     [2, 6, { fatigue: 1, numbness_tingling: 2 }], [2, 7, { mouth_sores: 2 }], [2, 8, { mouth_sores: 2, numbness_tingling: 2 }], [2, 10, { fatigue: 1, mouth_sores: 1 }, { weightKg: 59.2 }],
   ];
   for (const [c, d, ratings, extra] of log) await saveCheckin({ date: toISO(day(c, d)), at: at(day(c, d)), ratings, ...(extra ?? {}) });
-  await saveCheckin({ date: toISO(today), at: new Date().toISOString(), tempC: 38.4, chills: true, ratings: { fatigue: 2, nausea: 0, mouth_sores: 1, numbness_tingling: 2 }, weightKg: 58.6, note: 'Judge demo check-in' });
+  // Today has no check-in yet: the judge describes the fever themselves, and only then does the rule fire.
 }

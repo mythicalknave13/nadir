@@ -55,6 +55,13 @@ export const SYMPTOM_SYSTEM = `You turn a chemotherapy patient's or carer's own 
 Use only those keys. If unsure about one, leave it out. "question": optionally one short question that would make an unclear description clearer, for example whether shaking is shivering with feeling cold. Never give advice, never say what to do, never diagnose.`;
 
 /** Parses the model's JSON and keeps only known keys and a short, plain question. */
+// Facts (not symptoms) are only ticked when the person actually wrote them: the model may never
+// guess that someone took paracetamol or steroids, because that changes how a fever is read.
+export const STATED_ONLY: SymptomKey[] = ['feverMedsTaken'];
+export function mergeFound(ai: SymptomKey[], words: SymptomKey[]): SymptomKey[] {
+  return [...new Set([...ai.filter(k => !STATED_ONLY.includes(k) || words.includes(k)), ...words])];
+}
+
 export function parseModel(text: string): { symptoms: SymptomKey[]; question?: string } {
   try {
     const j = JSON.parse(text.replace(/^```(json)?|```$/g, '').trim()) as { symptoms?: unknown; question?: unknown };

@@ -30,3 +30,13 @@ describe('team number', () => {
     expect(telHref(undefined)).toBeUndefined();
   });
 });
+
+describe('mergeFound', () => {
+  it('never lets the AI tick fever medicine unless the person wrote it', async () => {
+    const { mergeFound, matchWords } = await import('./describe');
+    const text = 'shivering since evening, temp 38.4';
+    expect(mergeFound(['chills', 'feverMedsTaken'] as any, matchWords(text))).not.toContain('feverMedsTaken');
+    const t2 = 'shivering, took dolo 650 an hour ago';
+    expect(mergeFound(['chills', 'feverMedsTaken'] as any, matchWords(t2))).toContain('feverMedsTaken');
+  });
+});

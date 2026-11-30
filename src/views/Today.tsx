@@ -6,7 +6,7 @@ import { BY_ID, type Panel } from '../lib/dictionary';
 import { PANEL_LABEL } from '../lib/drugs';
 import { sendCircleAlert } from '../lib/circle';
 import { RoutePill, WarningCard, fmtDate } from './common';
-import { findTemperature, matchWords, parseModel, SYMPTOM_SCHEMA, SYMPTOM_SYSTEM, type SymptomKey } from '../lib/describe';
+import { findTemperature, matchWords, mergeFound, parseModel, SYMPTOM_SCHEMA, SYMPTOM_SYSTEM, type SymptomKey } from '../lib/describe';
 import { redact } from '../lib/redact';
 import { runHybrid, type RouteEntry } from '../lib/hybrid';
 import { SYMPTOM_LABEL } from '../lib/symptoms';
@@ -193,7 +193,7 @@ function Describe({ onFound }: { onFound: (keys: SymptomKey[], tempC?: number) =
       ({ symptoms: ai, question } = parseModel(res.text));
       how = 'Understood by AI, plus a fixed word check so clear warning words are never missed.';
     } catch { /* blocked or unavailable: the fixed word matching still runs */ }
-    const keys = [...new Set([...ai, ...words])];
+    const keys = mergeFound(ai, words);
     onFound(keys, tempC);
     setFound({ keys, tempC, question, how, entry });
     setBusy(false);
