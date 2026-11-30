@@ -12,8 +12,8 @@ Built for **#BuildHybridAI 2026** (Web / Chrome).
 
 | Criterion | Where to look |
 |---|---|
-| Technological implementation | Mode per data type (`src/lib/policy.ts`), leak gate + `inferenceSource` ledger (`src/lib/hybrid.ts`), answer guard (`src/lib/guard.ts`), **egress test that proves what leaves the device** (`src/lib/egress.test.ts` → [`evidence/egress.json`](evidence/egress.json)), **published eval** ([`eval/RESULTS.md`](eval/RESULTS.md)), Firestore rule tests on the emulator (`rules-tests/`), 57 unit tests, CI on every push |
-| Design | One flow: upload PDF → values checked against the lab's own range → plain explanation → call-now alert. Judge mode at `/?judge`. Lighthouse accessibility 100, 44 px touch targets, works offline after the first visit |
+| Technological implementation | Mode per data type (`src/lib/policy.ts`), leak gate + `inferenceSource` ledger (`src/lib/hybrid.ts`), answer guard (`src/lib/guard.ts`), **egress test that proves what leaves the device** (`src/lib/egress.test.ts` → [`evidence/egress.json`](evidence/egress.json)), **published eval** ([`eval/RESULTS.md`](eval/RESULTS.md)), Firestore rule tests on the emulator (`rules-tests/`), 97 unit tests, CI on every push |
+| Design | One flow: language and setup → upload PDF → values checked against the lab's own range → plain explanation → call-now alert with a one-tap call to the care team. Judge mode at `/?judge`, or **Try a sample patient** on the welcome screen. Lighthouse accessibility 100, 44 px touch targets, works offline after the first visit |
 | Potential impact | Personal cycle patterns from the person's own history, kept on the device. Fever during the nadir window is a medical emergency; Indian lab PDFs, Malayalam/Hindi, patchy connectivity (`docs/india_context.md`) |
 | Quality of the idea | Hybrid is required by the problem: health data stays on the device; the cloud gets only de-identified text, only with consent, and only after a leak gate |
 
@@ -37,10 +37,12 @@ Built for **#BuildHybridAI 2026** (Web / Chrome).
 | **Check before you travel** | Before a cycle, flags counts below common treatment thresholds: "Call your oncology team before you travel" |
 | **Drug-aware test reminders** | If your medicine's prescribing information recommends liver/kidney/electrolyte tests and none are on record, Nadir recommends one |
 | **Daily check-in** | Temperature and tap-to-select symptoms, based on UKONS triage; two or more "today" problems escalate to "call now" |
+| **In your own words** | Type how you feel ("shivering since evening, temp 38.4"). The AI only ticks the matching warning signs and fills in the temperature for the person to confirm; a fixed word check runs every time, so a clear word like "shivering" is never missed even with no AI available. The fixed rules then decide what to do |
+| **One tap to the care team** | Setup and the Plan tab save the hospital and its 24-hour number; every "call now" and "contact today" warning shows a call button |
 | **Care circle** | A family member gets the alert level and title only, never values or reports |
 | **Cycle patterns** | Every report and check-in is placed on its cycle day, on the device: "Neutrophils lowest on days 10 to 11 of each cycle", "dropped further in cycle 2", "mouth sores start around day 7". Plain arithmetic, no AI; one chart overlays every cycle against the expected low window |
 | **Your history stays yours** | Stored only on the device; the browser is asked to keep it permanently, and a password-locked backup (AES-256, made on the device) can be saved and restored on a new phone |
-| **Plain-language explanations** | "Explain my result", in English on-device, or Malayalam/Hindi via cloud |
+| **Plain-language explanations** | "Explain my result", in English on-device, or Malayalam/Hindi via cloud. The language is chosen on the welcome screen; warnings and app text stay in checked English |
 
 ## Evidence
 
@@ -112,7 +114,7 @@ Full evidence notes: `docs/evidence.md`.
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # 57 tests: parser, rules, patterns, backup, privacy policy, answer guard, egress (what leaves the device), judge scenario
+npm test           # 97 tests: parser, rules, patterns, backup, privacy policy, answer guard, egress (what leaves the device), free-text symptoms, judge scenario
 npm run eval       # eval on 30 synthetic reports → eval/RESULTS.md
 npm run test:rules # Firestore rule tests on the emulator (needs Java)
 ```
