@@ -65,6 +65,7 @@ export function Today({ plan, ci, reports, checkins, settings, onChange, goRepor
     const urgent = symptomWarnings(entry, ci, plan.drugs).filter(w => w.level === 'call_now');
     if (urgent.length && settings.circleCode) sendCircleAlert(settings.circleCode, 'call_now', urgent[0].title).catch(() => {});
     setTemp(''); setSym({}); setRatings({}); setExtras({}); setWeight(''); onChange();
+    if (urgent.length) setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 50);
   };
 
   return (
@@ -83,20 +84,15 @@ export function Today({ plan, ci, reports, checkins, settings, onChange, goRepor
         </div>
       )}
 
-      {warnings.length > 0 && <div style={{ marginBottom: 6 }}>
-        {warnings.filter(w => w.level === 'call_now' || w.level === 'today' || w.level === 'watch').map(w => <WarningCard key={w.id} w={w} />)}
-        <LaterList items={warnings.filter(w => w.level === 'next_visit' || w.level === 'info')} />
+      {warnings.some(w => w.level === 'call_now') && <div id="urgent" style={{ marginBottom: 6 }}>
+        {warnings.filter(w => w.level === 'call_now').map(w => <WarningCard key={w.id} w={w} />)}
       </div>}
-      {overview.enoughData && overviewLine && <button className={`card overview tone-${overview.tone}`} onClick={goPatterns} style={{ textAlign: 'left', width: '100%', cursor: 'pointer' }}>
-        <span className="eyebrow">How it's going · from your own history</span>
-        <div style={{ fontWeight: 600, marginTop: 4 }}>{overviewLine.text}</div>
-        <span className="link-row">See your patterns</span>
-      </button>}
       {warnings.length === 0 && latestCheck && <div className="card"><h3>Nothing worrying in today's check-in</h3><p className="muted">If anything changes, check in again. Always call your team if you feel unwell, whatever the app says.</p></div>}
 
       <div className="card">
         <div className="spread"><h3>Daily check-in</h3>{latestCheck && <span className="muted">Last: {new Date(latestCheck.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>}</div>
         <p className="muted">Takes 30 seconds. {ci?.inNadir ? 'Twice a day during the low-immunity window.' : 'Once a day is enough.'}</p>
+        <Describe onFound={(keys, t) => { setSym(s => ({ ...s, ...Object.fromEntries(keys.map(k => [k, true])) })); if (t !== undefined && !temp) setTemp(String(t)); }} />
         <div className="temp" style={{ margin: '12px 0' }}>
           <input inputMode="decimal" placeholder="37.0" value={temp} onChange={e => setTemp(e.target.value)} aria-label="Temperature" />
           <span className="muted">°C (or °F)</span>
@@ -113,13 +109,22 @@ export function Today({ plan, ci, reports, checkins, settings, onChange, goRepor
           <label className="q-row"><span className="q-text">Weight today (kg)</span>
             <input className="q-num" inputMode="decimal" placeholder="e.g. 62.5" value={weight} onChange={e => setWeight(e.target.value)} /></label>
         </details>
-        <Describe onFound={(keys, t) => { setSym(s => ({ ...s, ...Object.fromEntries(keys.map(k => [k, true])) })); if (t !== undefined && !temp) setTemp(String(t)); }} />
         <h3 className="q-section">Warning signs <span className="muted">tap any that apply</span></h3>
         <div className="chips">
           {SYMPTOMS.map(s => <button key={s.key} className={`chip ${sym[s.key] ? 'on' : ''}`} aria-pressed={!!sym[s.key]} onClick={() => setSym({ ...sym, [s.key]: !sym[s.key] })}>{s.label}</button>)}
         </div>
         <div className="row" style={{ marginTop: 14 }}><button className="btn" onClick={submit}>Save check-in</button></div>
       </div>
+
+      {warnings.some(w => w.level !== 'call_now') && <div style={{ marginBottom: 6 }}>
+        {warnings.filter(w => w.level === 'today' || w.level === 'watch').map(w => <WarningCard key={w.id} w={w} />)}
+        <LaterList items={warnings.filter(w => w.level === 'next_visit' || w.level === 'info')} />
+      </div>}
+      {overview.enoughData && overviewLine && <button className={`card overview tone-${overview.tone}`} onClick={goPatterns} style={{ textAlign: 'left', width: '100%', cursor: 'pointer' }}>
+        <span className="eyebrow">How it's going · from your own history</span>
+        <div style={{ fontWeight: 600, marginTop: 4 }}>{overviewLine.text}</div>
+        <span className="link-row">See your patterns</span>
+      </button>}
 
       {gaps.map(g => (
         <div className="card" key={g.panel}>
